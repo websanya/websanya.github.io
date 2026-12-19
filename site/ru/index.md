@@ -110,6 +110,14 @@ CLI-утилита на Python 3.12+ без внешних зависимост�
 - [Репозиторий GitHub](https://github.com/websanya/station-suite)
 - [llms.txt](https://websanya.github.io/station-suite/llms.txt)
 
+### tonearm
+
+Демон Apple Music на Rust, который крутит официальный MusicKit JS v3 в безголовом Chrome через CDP. Раздает живой MP3-поток по HTTP/Icecast (/live.mp3) и управляется через REST/SSE API, встроенный сервер /mcp и быстрый голосовой вебхук /v1/voice (~100 мс).
+
+- [Сайт и описание](https://websanya.github.io/tonearm/ru/)
+- [Репозиторий GitHub](https://github.com/websanya/tonearm)
+- [llms.txt](https://websanya.github.io/tonearm/llms.txt)
+
 ### tg-mtproto-rss
 
 Read-only мост из Telegram MTProto в RSS 2.0 на Rust и библиотеке grammers. Отдает ленты публичных и приватных каналов по локальному HTTP, шифрует файл сессии на диске, кэширует посты с TTL на канал и экспортирует метрики Prometheus.
@@ -118,10 +126,8 @@ Read-only мост из Telegram MTProto в RSS 2.0 на Rust и библиот�
 - [Репозиторий GitHub](https://github.com/websanya/tg-mtproto-rss)
 - [llms.txt](https://websanya.github.io/tg-mtproto-rss/llms.txt)
 
-### tonearm
+### tg-raw
 
-Демон Apple Music на Rust, который крутит официальный MusicKit JS v3 в безголовом Chrome через CDP. Раздает живой MP3-поток по HTTP/Icecast (/live.mp3) и управляется через REST/SSE API, встроенный сервер /mcp и быстрый голосовой вебхук /v1/voice (~100 мс).
+Rust-крейт без unsafe, который добавляет свежие методы Telegram Bot API 9.2-10.5 поверх teloxide 0.17 через общий клиент reqwest. Поддерживает цветные и неактивные кнопки, исчезающие сообщения, стриминг черновиков sendMessageDraft и теги участников чата.
 
-- [Сайт и описание](https://websanya.github.io/tonearm/ru/)
-- [Репозиторий GitHub](https://github.com/websanya/tonearm)
-- [llms.txt](https://websanya.github.io/tonearm/llms.txt)
+- [Репозиторий GitHub](https://github.com/websanya/tg-raw)

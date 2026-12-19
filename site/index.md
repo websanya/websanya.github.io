@@ -110,6 +110,14 @@ Rust services for custom Yandex Station Midi and Lite 2 speakers. Pairs a hardwa
 - [GitHub repo](https://github.com/websanya/station-suite)
 - [llms.txt](https://websanya.github.io/station-suite/llms.txt)
 
+### tonearm
+
+Headless Apple Music daemon in Rust that drives official MusicKit JS v3 inside headless Chrome over CDP. Streams live MP3 over HTTP/Icecast (/live.mp3) and exposes a semantic REST/SSE API, a built-in /mcp server, and a ~100 ms /v1/voice webhook.
+
+- [Landing & docs](https://websanya.github.io/tonearm/)
+- [GitHub repo](https://github.com/websanya/tonearm)
+- [llms.txt](https://websanya.github.io/tonearm/llms.txt)
+
 ### tg-mtproto-rss
 
 Read-only Telegram MTProto-to-RSS 2.0 bridge in Rust built on grammers. Exposes public and private channels over loopback HTTP with an encrypted session file, per-channel TTL cache, and Prometheus metrics.
@@ -118,10 +126,8 @@ Read-only Telegram MTProto-to-RSS 2.0 bridge in Rust built on grammers. Exposes 
 - [GitHub repo](https://github.com/websanya/tg-mtproto-rss)
 - [llms.txt](https://websanya.github.io/tg-mtproto-rss/llms.txt)
 
-### tonearm
+### tg-raw
 
-Headless Apple Music daemon in Rust that drives official MusicKit JS v3 inside headless Chrome over CDP. Streams live MP3 over HTTP/Icecast (/live.mp3) and exposes a semantic REST/SSE API, a built-in /mcp server, and a ~100 ms /v1/voice webhook.
+Zero-unsafe Rust crate that adds Telegram Bot API 9.2 to 10.5 methods on top of teloxide 0.17 over a shared reqwest client. Covers colored and disabled buttons, ephemeral messages, sendMessageDraft streaming, and chat member tags.
 
-- [Landing & docs](https://websanya.github.io/tonearm/)
-- [GitHub repo](https://github.com/websanya/tonearm)
-- [llms.txt](https://websanya.github.io/tonearm/llms.txt)
+- [GitHub repo](https://github.com/websanya/tg-raw)

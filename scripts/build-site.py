@@ -47,10 +47,10 @@ CSP_POLICY = (
 )
 
 LLMS_QUOTE = (
-    "Catalog of 15 open-source projects by Alexander Goncharov (websanya) in Rust, Go, and Python. "
+    "Catalog of 16 open-source projects by Alexander Goncharov (websanya) in Rust, Go, and Python. "
     "Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, "
-    "Restic, WireGuard/VLESS, and Grafana ops CLIs, a draw.io agent skill, Telegram bots, smart-speaker "
-    "and Apple Music MCP daemons. Static Pages, zero tracking."
+    "Restic, WireGuard/VLESS, and Grafana ops CLIs, a draw.io agent skill, Telegram bots and crates, "
+    "smart-speaker and Apple Music MCP daemons. Static Pages, zero tracking."
 )
 
 GROUPS = [
@@ -382,7 +382,7 @@ PROJECTS = [
     {
         "slug": "station-suite",
         "icon": "speaker-hifi",
-        "span": 4,
+        "span": 6,
         "group": "ai-bots",
         "name_en": "station-suite",
         "name_ru": "station-suite",
@@ -406,9 +406,35 @@ PROJECTS = [
         "llms_summary": "Rust workspace for Yandex Station Midi and Lite 2 with LED ambient weather/AQI daemon and a 10-tool MCP companion server with RSS digests and optional two-way Telegram pager",
     },
     {
+        "slug": "tonearm",
+        "icon": "vinyl-record",
+        "span": 6,
+        "group": "ai-bots",
+        "name_en": "tonearm",
+        "name_ru": "tonearm",
+        "tags": ["Rust", "Apple Music", "MCP", "Apache-2.0"],
+        "tags_ru": ["Rust", "Apple Music", "MCP", "Apache-2.0"],
+        "url_en": "https://websanya.github.io/tonearm/",
+        "url_ru": "https://websanya.github.io/tonearm/ru/",
+        "repo": "https://github.com/websanya/tonearm",
+        "llms_txt": "https://websanya.github.io/tonearm/llms.txt",
+        "sitemap": "https://websanya.github.io/tonearm/sitemap.xml",
+        "desc_en": (
+            "Headless Apple Music daemon in Rust that drives official MusicKit JS v3 inside headless "
+            "Chrome over CDP. Streams live MP3 over HTTP/Icecast (/live.mp3) and exposes a semantic "
+            "REST/SSE API, a built-in /mcp server, and a ~100 ms /v1/voice webhook."
+        ),
+        "desc_ru": (
+            "Демон Apple Music на Rust, который крутит официальный MusicKit JS v3 в безголовом Chrome "
+            "через CDP. Раздает живой MP3-поток по HTTP/Icecast (/live.mp3) и управляется через REST/SSE "
+            "API, встроенный сервер /mcp и быстрый голосовой вебхук /v1/voice (~100 мс)."
+        ),
+        "llms_summary": "Headless Rust Apple Music daemon with HTTP/Icecast MP3 stream, semantic REST/SSE, built-in MCP server, and fast voice webhook over Chrome CDP and MusicKit JS v3",
+    },
+    {
         "slug": "tg-mtproto-rss",
         "icon": "rss",
-        "span": 4,
+        "span": 6,
         "group": "ai-bots",
         "name_en": "tg-mtproto-rss",
         "name_ru": "tg-mtproto-rss",
@@ -432,30 +458,30 @@ PROJECTS = [
         "llms_summary": "Read-only Rust Telegram MTProto-to-RSS 2.0 bridge on grammers for public and private channels over loopback HTTP with encrypted session and Prometheus metrics",
     },
     {
-        "slug": "tonearm",
-        "icon": "pulse",
-        "span": 4,
+        "slug": "tg-raw",
+        "icon": "code",
+        "span": 6,
         "group": "ai-bots",
-        "name_en": "tonearm",
-        "name_ru": "tonearm",
-        "tags": ["Rust", "Apple Music", "MCP", "Apache-2.0"],
-        "tags_ru": ["Rust", "Apple Music", "MCP", "Apache-2.0"],
-        "url_en": "https://websanya.github.io/tonearm/",
-        "url_ru": "https://websanya.github.io/tonearm/ru/",
-        "repo": "https://github.com/websanya/tonearm",
-        "llms_txt": "https://websanya.github.io/tonearm/llms.txt",
-        "sitemap": "https://websanya.github.io/tonearm/sitemap.xml",
+        "name_en": "tg-raw",
+        "name_ru": "tg-raw",
+        "tags": ["Rust crate", "Bot API 10.5", "teloxide", "MIT"],
+        "tags_ru": ["Rust-крейт", "Bot API 10.5", "teloxide", "MIT"],
+        "url_en": "https://github.com/websanya/tg-raw",
+        "url_ru": "https://github.com/websanya/tg-raw",
+        "repo": "https://github.com/websanya/tg-raw",
+        "llms_txt": "",
+        "sitemap": "",
         "desc_en": (
-            "Headless Apple Music daemon in Rust that drives official MusicKit JS v3 inside headless "
-            "Chrome over CDP. Streams live MP3 over HTTP/Icecast (/live.mp3) and exposes a semantic "
-            "REST/SSE API, a built-in /mcp server, and a ~100 ms /v1/voice webhook."
+            "Zero-unsafe Rust crate that adds Telegram Bot API 9.2 to 10.5 methods on top of teloxide 0.17 "
+            "over a shared reqwest client. Covers colored and disabled buttons, ephemeral messages, "
+            "sendMessageDraft streaming, and chat member tags."
         ),
         "desc_ru": (
-            "Демон Apple Music на Rust, который крутит официальный MusicKit JS v3 в безголовом Chrome "
-            "через CDP. Раздает живой MP3-поток по HTTP/Icecast (/live.mp3) и управляется через REST/SSE "
-            "API, встроенный сервер /mcp и быстрый голосовой вебхук /v1/voice (~100 мс)."
+            "Rust-крейт без unsafe, который добавляет свежие методы Telegram Bot API 9.2-10.5 поверх "
+            "teloxide 0.17 через общий клиент reqwest. Поддерживает цветные и неактивные кнопки, "
+            "исчезающие сообщения, стриминг черновиков sendMessageDraft и теги участников чата."
         ),
-        "llms_summary": "Headless Rust Apple Music daemon with HTTP/Icecast MP3 stream, semantic REST/SSE, built-in MCP server, and fast voice webhook over Chrome CDP and MusicKit JS v3",
+        "llms_summary": "Zero-unsafe Rust crate extending teloxide 0.17 with Telegram Bot API 9.2-10.5 features (colored and disabled buttons, ephemeral messages, sendMessageDraft, chat member tags) over a shared reqwest client",
     },
 ]
 
@@ -469,7 +495,7 @@ COPY = {
             "firewalls, VPN and Restic ops, Telegram bots, and MCP agents."
         ),
         "og_alt": (
-            "websanya Open Source hub with 15 projects across muOS handhelds, cross-platform Rust and "
+            "websanya Open Source hub with 16 projects across muOS handhelds, cross-platform Rust and "
             "Python system tools, Telegram bots, and MCP servers"
         ),
         "skip": "Skip to main content",
@@ -515,7 +541,7 @@ COPY = {
             "macOS/Windows/Linux, мониторинга VPN и Restic, ботов Telegram и MCP-агентов."
         ),
         "og_alt": (
-            "Каталог 15 открытых проектов websanya для консолей muOS, системных утилит "
+            "Каталог 16 открытых проектов websanya для консолей muOS, системных утилит "
             "macOS/Windows/Linux, ботов Telegram и MCP-агентов"
         ),
         "skip": "Перейти к основному содержимому",

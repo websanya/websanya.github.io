@@ -144,6 +144,7 @@ svg { display: block; flex: none; }
 .slab-station-suite { --slab: #c58cff; }
 .slab-tg-mtproto-rss { --slab: #ffa53a; }
 .slab-tonearm { --slab: #fa586a; }
+.slab-tg-raw { --slab: #5ce1e6; }
 
 /* Slab: icon and links on top, text, then the screenshot sliding out of the bottom-right corner. */
 .slab {

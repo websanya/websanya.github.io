@@ -1,6 +1,6 @@
 # websanya Open Source
 
-> Catalog of 15 open-source projects by Alexander Goncharov (websanya) in Rust, Go, and Python. Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, Restic, WireGuard/VLESS, and Grafana ops CLIs, a draw.io agent skill, Telegram bots, smart-speaker and Apple Music MCP daemons. Static Pages, zero tracking.
+> Catalog of 16 open-source projects by Alexander Goncharov (websanya) in Rust, Go, and Python. Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, Restic, WireGuard/VLESS, and Grafana ops CLIs, a draw.io agent skill, Telegram bots and crates, smart-speaker and Apple Music MCP daemons. Static Pages, zero tracking.
 
 ### Identity and disambiguation
 - Canonical author entity Alexander Goncharov (`websanya`), main site `https://websanya.ru/`.
@@ -28,8 +28,9 @@ Last updated `2026-12-20`.
 - [slovobot-pro](https://websanya.github.io/slovobot-pro/): Rust Telegram group bot on PostgreSQL 19 with 45 commands across seven modules, analytics, reputation, quote stickers rendered on CPU, daily awards, challenges, and privacy controls
 - [Ironscribe](https://websanya.github.io/ironscribe/): Self-hosted Rust AI Dungeon Master Telegram bot for async D&D 5e with deterministic CSPRNG dice, turn windows, SQLite or PostgreSQL 19, Foundry/D&D Beyond JSON import, and PNG battlemaps
 - [station-suite](https://websanya.github.io/station-suite/): Rust workspace for Yandex Station Midi and Lite 2 with LED ambient weather/AQI daemon and a 10-tool MCP companion server with RSS digests and optional two-way Telegram pager
-- [tg-mtproto-rss](https://websanya.github.io/tg-mtproto-rss/): Read-only Rust Telegram MTProto-to-RSS 2.0 bridge on grammers for public and private channels over loopback HTTP with encrypted session and Prometheus metrics
 - [tonearm](https://websanya.github.io/tonearm/): Headless Rust Apple Music daemon with HTTP/Icecast MP3 stream, semantic REST/SSE, built-in MCP server, and fast voice webhook over Chrome CDP and MusicKit JS v3
+- [tg-mtproto-rss](https://websanya.github.io/tg-mtproto-rss/): Read-only Rust Telegram MTProto-to-RSS 2.0 bridge on grammers for public and private channels over loopback HTTP with encrypted session and Prometheus metrics
+- [tg-raw](https://github.com/websanya/tg-raw): Zero-unsafe Rust crate extending teloxide 0.17 with Telegram Bot API 9.2-10.5 features (colored and disabled buttons, ephemeral messages, sendMessageDraft, chat member tags) over a shared reqwest client
 
 ## Hub and author links
 - [websanya Open Source Hub (EN)](https://websanya.github.io/): Root catalog of active projects on GitHub Pages
@@ -71,9 +72,9 @@ Last updated `2026-12-20`.
 - [station-suite (RU)](https://websanya.github.io/station-suite/ru/): Russian landing page for station-suite
 - [station-suite llms.txt](https://websanya.github.io/station-suite/llms.txt): Project-level facts and citation guide
 - [station-suite GitHub](https://github.com/websanya/station-suite): Source repository and releases
-- [tg-mtproto-rss (RU)](https://websanya.github.io/tg-mtproto-rss/ru/): Russian landing page for tg-mtproto-rss
-- [tg-mtproto-rss llms.txt](https://websanya.github.io/tg-mtproto-rss/llms.txt): Project-level facts and citation guide
-- [tg-mtproto-rss GitHub](https://github.com/websanya/tg-mtproto-rss): Source repository and releases
 - [tonearm (RU)](https://websanya.github.io/tonearm/ru/): Russian landing page for tonearm
 - [tonearm llms.txt](https://websanya.github.io/tonearm/llms.txt): Project-level facts and citation guide
 - [tonearm GitHub](https://github.com/websanya/tonearm): Source repository and releases
+- [tg-mtproto-rss (RU)](https://websanya.github.io/tg-mtproto-rss/ru/): Russian landing page for tg-mtproto-rss
+- [tg-mtproto-rss llms.txt](https://websanya.github.io/tg-mtproto-rss/llms.txt): Project-level facts and citation guide
+- [tg-mtproto-rss GitHub](https://github.com/websanya/tg-mtproto-rss): Source repository and releases
