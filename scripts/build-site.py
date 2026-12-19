@@ -23,7 +23,7 @@ SITE_DIR = REPO_ROOT / "site"
 
 ORIGIN = "https://websanya.github.io/"
 RU_URL = "https://websanya.github.io/ru/"
-LASTMOD = "2026-12-19"
+LASTMOD = "2026-12-20"
 
 PERSON_ID = "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
 EXTERNAL_PROFILES = [
@@ -433,30 +433,30 @@ PROJECTS = [
         "llms_summary": "Read-only Rust Telegram MTProto-to-RSS 2.0 bridge on grammers for public and private channels over loopback HTTP with encrypted session and Prometheus metrics",
     },
     {
-        "slug": "amcast",
+        "slug": "tonearm",
         "icon": "pulse",
         "span": 4,
         "group": "ai-bots",
-        "name_en": "amcast",
-        "name_ru": "amcast",
-        "tags": ["Rust", "Apple Music", "HTTP/MP3", "Apache-2.0"],
-        "tags_ru": ["Rust", "Apple Music", "HTTP/MP3", "Apache-2.0"],
-        "url_en": "https://websanya.github.io/amcast/",
-        "url_ru": "https://websanya.github.io/amcast/ru/",
-        "repo": "https://github.com/websanya/amcast",
-        "llms_txt": "https://websanya.github.io/amcast/llms.txt",
-        "sitemap": "https://websanya.github.io/amcast/sitemap.xml",
+        "name_en": "tonearm",
+        "name_ru": "tonearm",
+        "tags": ["Rust", "Apple Music", "MCP", "Apache-2.0"],
+        "tags_ru": ["Rust", "Apple Music", "MCP", "Apache-2.0"],
+        "url_en": "https://websanya.github.io/tonearm/",
+        "url_ru": "https://websanya.github.io/tonearm/ru/",
+        "repo": "https://github.com/websanya/tonearm",
+        "llms_txt": "https://websanya.github.io/tonearm/llms.txt",
+        "sitemap": "https://websanya.github.io/tonearm/sitemap.xml",
         "desc_en": (
-            "Headless Apple Music HTTP/Icecast MP3 stream and language-agnostic REST/SSE bridge written "
-            "in Rust. Drives official MusicKit JS v3 inside headless Chrome via CDP with semantic refs, "
-            "fail-closed Bearer auth, and Prometheus metrics."
+            "Headless Apple Music daemon in Rust with HTTP/Icecast MP3 stream (/live.mp3), "
+            "semantic REST/SSE API, built-in /mcp server, and ~100 ms /v1/voice webhook over "
+            "headless Chrome CDP and MusicKit JS v3."
         ),
         "desc_ru": (
-            "Headless-мост Apple Music в HTTP/Icecast MP3-поток и REST/SSE API на Rust. Управляет "
-            "официальным MusicKit JS v3 в headless Chrome через CDP, поддерживает semantic refs, "
-            "fail-closed Bearer-авторизацию и метрики Prometheus."
+            "Headless-демон Apple Music на Rust с HTTP/Icecast MP3-потоком (/live.mp3), "
+            "semantic REST/SSE API, встроенным /mcp-сервером и быстрым /v1/voice webhook "
+            "поверх headless Chrome CDP и MusicKit JS v3."
         ),
-        "llms_summary": "Headless Rust Apple Music HTTP/Icecast MP3 stream and REST/SSE bridge over Chrome CDP and MusicKit JS v3 with semantic refs and fail-closed auth",
+        "llms_summary": "Headless Rust Apple Music daemon with HTTP/Icecast MP3 stream, semantic REST/SSE, built-in MCP server, and fast voice webhook over Chrome CDP and MusicKit JS v3",
     },
 ]
 

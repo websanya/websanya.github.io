@@ -118,10 +118,10 @@ Read-only Telegram MTProto-to-RSS 2.0 bridge written in Rust on grammers. Serves
 - [GitHub repo](https://github.com/websanya/tg-mtproto-rss)
 - [llms.txt](https://websanya.github.io/tg-mtproto-rss/llms.txt)
 
-### amcast
+### tonearm
 
-Headless Apple Music HTTP/Icecast MP3 stream and language-agnostic REST/SSE bridge written in Rust. Drives official MusicKit JS v3 inside headless Chrome via CDP with semantic refs, fail-closed Bearer auth, and Prometheus metrics.
+Headless Apple Music daemon in Rust with HTTP/Icecast MP3 stream (/live.mp3), semantic REST/SSE API, built-in /mcp server, and ~100 ms /v1/voice webhook over headless Chrome CDP and MusicKit JS v3.
 
-- [Landing & docs](https://websanya.github.io/amcast/)
-- [GitHub repo](https://github.com/websanya/amcast)
-- [llms.txt](https://websanya.github.io/amcast/llms.txt)
+- [Landing & docs](https://websanya.github.io/tonearm/)
+- [GitHub repo](https://github.com/websanya/tonearm)
+- [llms.txt](https://websanya.github.io/tonearm/llms.txt)
