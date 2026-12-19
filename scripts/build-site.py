@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -46,11 +47,10 @@ CSP_POLICY = (
 )
 
 LLMS_QUOTE = (
-    "Index of open-source projects by Alexander Goncharov (websanya), covering muOS handheld themes and "
-    "telemetry tools, a fail-closed Rust macOS PF guard, a Homebrew tap, an agent skill for draw.io "
-    "diagrams, Rust Telegram bots, a smart-speaker MCP and LED suite, an MTProto RSS bridge, and a "
-    "headless Apple Music HTTP/Icecast and REST bridge. Everything ships as static GitHub Pages or "
-    "open GitHub repos with no tracking."
+    "Catalog of 15 open-source projects by Alexander Goncharov (websanya) in Rust, Go, and Python. "
+    "Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, "
+    "Restic, WireGuard/VLESS, and Grafana ops CLIs, a draw.io agent skill, Telegram bots, smart-speaker "
+    "and Apple Music MCP daemons. Static Pages, zero tracking."
 )
 
 GROUPS = [
@@ -92,14 +92,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/muos-neoretro/llms.txt",
         "sitemap": "https://websanya.github.io/muos-neoretro/sitemap.xml",
         "desc_en": (
-            "Dark and Light theme pair for muOS (MustardOS) 2606.0 Andromeda with separate native layouts "
-            "across five handheld resolutions (640x480 to 1280x720), horizontal Explore carousel, opaque "
-            "in-game HUD overlays, and an optional Companion pack installed without SSH."
+            "Dark and Light theme pair for muOS (MustardOS) 2606.0 Andromeda. Ships separate native "
+            "layouts for five handheld resolutions (640x480 to 1280x720), a horizontal Explore carousel, "
+            "opaque in-game HUD overlays, and an optional Companion pack installed without SSH."
         ),
         "desc_ru": (
-            "Темная и светлая темы для muOS (MustardOS) 2606.0 Andromeda с отдельной версткой под пять "
-            "нативных разрешений экрана (от 640x480 до 1280x720), каруселью Explore, непрозрачными "
-            "HUD-оверлеями и пакетом Companion, который ставится без SSH."
+            "Пара темной и светлой тем для muOS (MustardOS) 2606.0 Andromeda. Отдельная нативная верстка "
+            "под пять разрешений экрана (от 640x480 до 1280x720), горизонтальная карусель Explore, "
+            "непрозрачные игровые HUD-оверлеи и пакет Companion, который ставится без SSH."
         ),
         "llms_summary": "Dark and Light themes for muOS 2606.0 Andromeda across 5 native resolutions plus optional Companion pack installed without SSH",
     },
@@ -117,15 +117,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/muos-observer/llms.txt",
         "sitemap": "https://websanya.github.io/muos-observer/sitemap.xml",
         "desc_en": (
-            "Self-hosted playtime tracker for muOS Andromeda handhelds, written in Go with SQLite. "
-            "Renders shareable 1080x1350 summary cards, syncs RetroAchievements, and measures overnight "
-            "battery drain in sleep mode. Exports to Prometheus, Grafana, Zabbix, and Loki without "
-            "microSD writes."
+            "Self-hosted playtime and battery tracker for muOS Andromeda handhelds, written in Go with "
+            "SQLite. Renders 1080x1350 summary cards, syncs RetroAchievements, measures overnight sleep "
+            "drain, and exports metrics to Prometheus, Grafana, Zabbix, and Loki without microSD writes."
         ),
         "desc_ru": (
-            "Трекер игрового времени для своего сервера и консолей на muOS Andromeda, на Go и SQLite. "
-            "Рендерит карточки 1080x1350, синхронизирует RetroAchievements, замеряет разряд батареи за "
-            "ночь в режиме сна. Экспорт в Prometheus, Grafana, Zabbix и Loki без записи на microSD."
+            "Серверный трекер игрового времени и батареи для консолей на muOS Andromeda (Go и SQLite). "
+            "Собирает карточки 1080x1350, синхронизирует RetroAchievements, замеряет ночной разряд во сне "
+            "и отдает метрики в Prometheus, Grafana, Zabbix и Loki без записи на microSD."
         ),
         "llms_summary": "Self-hosted Go playtime tracker for muOS Andromeda, 1080x1350 summary cards, RetroAchievements sync, and overnight sleep battery drain, with exports to Prometheus, Grafana, Zabbix, and Loki",
     },
@@ -143,12 +142,12 @@ PROJECTS = [
         "llms_txt": "",
         "sitemap": "",
         "desc_en": (
-            "Static validator and PlutoSVG glyph compatibility linter for muOS themes. Ships as a Python "
-            "CLI and a GitHub Action with no runtime dependencies."
+            "Checks muOS theme configs and tests SVG icons for PlutoSVG glyph compatibility. Runs as a "
+            "Python CLI and a GitHub Action with zero runtime dependencies."
         ),
         "desc_ru": (
-            "Статический валидатор тем muOS и линтер совместимости глифов PlutoSVG. Python CLI и GitHub "
-            "Action без зависимостей в рантайме."
+            "Проверяет конфиги тем muOS и совместимость SVG-иконок с рендерером глифов PlutoSVG. Работает "
+            "как Python CLI и GitHub Action без зависимостей в рантайме."
         ),
         "llms_summary": "Static muOS theme validator and PlutoSVG glyph compatibility linter as a Python CLI and GitHub Action, no runtime dependencies",
     },
@@ -166,13 +165,14 @@ PROJECTS = [
         "llms_txt": "",
         "sitemap": "",
         "desc_en": (
-            "Dependency-free remote E2E QA harness on Python 3.12+ for muOS handhelds over SSH. Drives "
-            "input via evemu-event and captures screens via screen.sh. Verified on Anbernic RG40XX H."
+            "Remote E2E QA harness for muOS handhelds over SSH on Python 3.12+ with no third-party "
+            "packages. Injects input via evemu-event and grabs screenshots via screen.sh (verified on "
+            "Anbernic RG40XX H)."
         ),
         "desc_ru": (
-            "Стенд для удаленных E2E-тестов консолей на muOS по SSH, Python 3.12+, без зависимостей. "
-            "Управляет вводом через evemu-event и снимает экран через screen.sh. Проверен на Anbernic "
-            "RG40XX H."
+            "Стенд на Python 3.12+ без сторонних пакетов для удаленных E2E-тестов консолей muOS по SSH. "
+            "Отправляет нажатия через evemu-event и снимает экран через screen.sh (проверен на Anbernic "
+            "RG40XX H)."
         ),
         "llms_summary": "Dependency-free Python 3.12+ remote E2E QA harness for muOS handhelds over SSH via evemu-event and screen.sh, verified on Anbernic RG40XX H",
     },
@@ -183,23 +183,23 @@ PROJECTS = [
         "group": "macos-system",
         "name_en": "throne-sentinel",
         "name_ru": "throne-sentinel",
-        "tags": ["Rust", "macOS PF", "MIT"],
+        "tags": ["Rust", "PF / WFP / nftables", "MIT"],
         "url_en": "https://websanya.github.io/throne-sentinel/",
         "url_ru": "https://websanya.github.io/throne-sentinel/ru/",
         "repo": "https://github.com/websanya/throne-sentinel",
         "llms_txt": "https://websanya.github.io/throne-sentinel/llms.txt",
         "sitemap": "https://websanya.github.io/throne-sentinel/sitemap.xml",
         "desc_en": (
-            "Fail-closed PF firewall guard for macOS that blocks network traffic on failure, with a menu-bar "
-            "controller, localhost Battle-Card UI, CLI, and SHA-256 verified release updater for Throne "
-            "headless. Written in Rust, no Electron."
+            "Fail-closed firewall guard for Throne headless on macOS (PF), Windows (WFP), and Linux "
+            "(nftables). Cuts external traffic if the tunnel drops. Includes a tray controller, localhost "
+            "Battle-Card UI, CLI, and SHA-256 verified updater in Rust without Electron."
         ),
         "desc_ru": (
-            "Утилита для macOS, которая блокирует сетевой трафик через PF при сбое (fail-closed). Контроллер в "
-            "строке меню, интерфейс Battle-Card на localhost, CLI и апдейтер с проверкой SHA-256 для "
-            "Throne headless. Написан на Rust без Electron."
+            "Страж файрвола для Throne headless на macOS (PF), Windows (WFP) и Linux (nftables). Блокирует "
+            "внешний трафик при падении туннеля (fail-closed). В комплекте иконка в трее, локальная панель "
+            "Battle-Card, CLI и апдейтер с проверкой SHA-256 на Rust без Electron."
         ),
-        "llms_summary": "Rust fail-closed macOS PF guard, menu-bar controller, localhost Battle-Card UI, CLI, and SHA-256 verified updater for Throne headless",
+        "llms_summary": "Rust fail-closed firewall guard (macOS PF, Windows WFP, Linux nftables), tray controller, localhost Battle-Card UI, CLI, and SHA-256 verified updater for Throne headless",
     },
     {
         "slug": "homebrew-tap",
@@ -215,12 +215,12 @@ PROJECTS = [
         "llms_txt": "",
         "sitemap": "",
         "desc_en": (
-            "Homebrew tap for my tools. For now it ships only throne-sentinel (brew install "
-            "websanya/tap/throne-sentinel)."
+            "My Homebrew tap for macOS CLI and menu-bar tools. Currently distributes throne-sentinel "
+            "(brew install websanya/tap/throne-sentinel)."
         ),
         "desc_ru": (
-            "Homebrew-tap с моими утилитами. Пока в нем только throne-sentinel (brew install "
-            "websanya/tap/throne-sentinel)."
+            "Мой Homebrew-tap для утилит под macOS. Сейчас через него ставится throne-sentinel "
+            "(brew install websanya/tap/throne-sentinel)."
         ),
         "llms_summary": "Homebrew tap for websanya tools, for now shipping only throne-sentinel via brew install websanya/tap/throne-sentinel",
     },
@@ -238,14 +238,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/backup-proof/llms.txt",
         "sitemap": "https://websanya.github.io/backup-proof/sitemap.xml",
         "desc_en": (
-            "Zero-dependency Python 3.12+ CLI that verifies Restic snapshot freshness, checks required "
-            "files inside the latest snapshot, and flags local config drift. Outputs JSON, Prometheus "
+            "Python 3.12+ CLI with no external dependencies. Checks Restic snapshot age, verifies required "
+            "files inside the latest backup, and catches local config drift. Writes JSON, Prometheus "
             "textfile metrics, and no-redirect Healthchecks pings."
         ),
         "desc_ru": (
-            "Python 3.12+ CLI без сторонних зависимостей для проверки свежести снимков Restic, "
-            "наличия обязательных файлов внутри снимка и дрейфа локальных конфигов. Отдает JSON, "
-            "метрики Prometheus textfile и пинги Healthchecks без редиректов."
+            "CLI-утилита на Python 3.12+ без внешних зависимостей. Проверяет свежесть снимков Restic, "
+            "ищет обязательные файлы внутри последнего бэкапа и ловит расхождения локальных конфигов. "
+            "Пишет JSON, метрики Prometheus textfile и пинги Healthchecks без редиректов."
         ),
         "llms_summary": "Zero-dependency Python 3.12+ CLI verifying Restic snapshot freshness, required files inside the snapshot, and local config drift with JSON, Prometheus textfile, and Healthchecks outputs",
     },
@@ -263,14 +263,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/fleet-vpn-telemetry/llms.txt",
         "sitemap": "https://websanya.github.io/fleet-vpn-telemetry/sitemap.xml",
         "desc_en": (
-            "Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry across "
-            "WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel with direct/relay path separation, "
-            "JSON, Zabbix LLD, and Prometheus textfile outputs."
+            "Collects per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel "
+            "on Python 3.12+ with zero dependencies. Splits direct and relay traffic paths and writes "
+            "JSON, Zabbix LLD, and Prometheus textfile metrics."
         ),
         "desc_ru": (
-            "Python 3.12+ сборщик без сторонних зависимостей для единой поклиентской телеметрии "
-            "WireGuard, AmneziaWG, Xray/VLESS и TrustTunnel с разделением direct/relay, JSON, "
-            "Zabbix LLD и Prometheus textfile."
+            "Собирает поклиентскую телеметрию WireGuard, AmneziaWG, Xray/VLESS и TrustTunnel на "
+            "Python 3.12+ без сторонних пакетов. Разделяет прямые и транзитные маршруты, выгружает "
+            "JSON, Zabbix LLD и метрики Prometheus textfile."
         ),
         "llms_summary": "Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel with JSON, Zabbix LLD, and Prometheus textfile outputs",
     },
@@ -288,14 +288,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/grafana-dashboard-linter/llms.txt",
         "sitemap": "https://websanya.github.io/grafana-dashboard-linter/sitemap.xml",
         "desc_en": (
-            "Zero-dependency Python 3.12+ static linter, GitHub Action, and pre-commit hook for Grafana "
-            "dashboard JSON files. Catches broken /d/<uid> links, gridPos overlaps, datasource issues, "
-            "Light/Dark contrast hazards, and opt-in 390px mobile rules with SARIF 2.1.0 output."
+            "Static linter for Grafana dashboard JSON on Python 3.12+ with no dependencies (CLI, GitHub "
+            "Action, and pre-commit hook). Flags broken /d/<uid> links, gridPos overlaps, bad datasources, "
+            "Light/Dark contrast issues, and optional 390px mobile rules in SARIF 2.1.0."
         ),
         "desc_ru": (
-            "Статический линтер JSON-дашбордов Grafana на Python 3.12+ без зависимостей: CLI, GitHub "
-            "Action и pre-commit хук. Проверяет битые ссылки /d/<uid>, перекрытия gridPos, датасорсы, "
-            "контраст Light/Dark и опциональные мобильные правила 390px с выводом в SARIF 2.1.0."
+            "Статический линтер JSON-дашбордов Grafana на Python 3.12+ без зависимостей (CLI, GitHub "
+            "Action и pre-commit хук). Ловит битые ссылки /d/<uid>, наложения gridPos, ошибки датасорсов, "
+            "проблемы контраста Light/Dark и мобильные правила 390px с отчетом в SARIF 2.1.0."
         ),
         "llms_summary": "Zero-dependency Python 3.12+ static linter, GitHub Action, and pre-commit hook for Grafana dashboard JSON with broken link, gridPos, Light/Dark contrast, mobile 390px rules, and SARIF 2.1.0 output",
     },
@@ -306,7 +306,7 @@ PROJECTS = [
         "group": "ai-bots",
         "name_en": "drawio-diagrams",
         "name_ru": "drawio-diagrams",
-        "tags": ["Agent Skill", "draw.io", "Python", "MIT"],
+        "tags": ["Agent skill", "draw.io", "Python", "MIT"],
         "tags_ru": ["Навык для агентов", "draw.io", "Python", "MIT"],
         "url_en": "https://websanya.github.io/drawio-diagrams/",
         "url_ru": "https://websanya.github.io/drawio-diagrams/ru/",
@@ -314,16 +314,16 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/drawio-diagrams/llms.txt",
         "sitemap": "https://websanya.github.io/drawio-diagrams/sitemap.xml",
         "desc_en": (
-            "Agent skill for editable .drawio diagrams: C4 architecture, UML sequence, ER from SQL "
-            "DDL, DFD, workflows, and slides. Non-crossing orthogonal routing, WCAG 1.4.11 contrast "
-            "checks, native Electron XML, --export-only edit preservation, and a macOS Launch "
-            "Services crash fix. Included in Agentic Awesome Skills."
+            "Agent skill that builds editable .drawio diagrams (C4 architecture, UML sequence, ER from SQL "
+            "DDL, DFD, workflows, and slides). Routes orthogonal edges without crossings, checks WCAG "
+            "1.4.11 contrast, writes native Electron XML with --export-only, and works around the macOS "
+            "Launch Services crash. Listed in Agentic Awesome Skills."
         ),
         "desc_ru": (
-            "Навык для ИИ-агентов по сборке редактируемых .drawio-диаграмм: C4-архитектура, UML "
-            "sequence, ER из SQL DDL, DFD, workflow и слайды. Непересекающаяся трассировка, проверка "
-            "контраста WCAG 1.4.11, нативный Electron XML, --export-only и обход падения Launch "
-            "Services на macOS. Включен в каталог Agentic Awesome Skills."
+            "Навык для ИИ-агентов, который собирает редактируемые схемы .drawio (C4, UML sequence, ER из "
+            "SQL DDL, DFD, workflow и слайды). Разводит ортогональные связи без пересечений, проверяет "
+            "контраст WCAG 1.4.11, пишет нативный XML с режимом --export-only и обходит падение Launch "
+            "Services на macOS. Входит в Agentic Awesome Skills."
         ),
         "llms_summary": "Agent skill for editable .drawio diagrams (C4, UML sequence, ER from SQL DDL, DFD, workflows, slides) with non-crossing routing, WCAG 1.4.11 contrast checks, native Electron XML, --export-only, and a macOS Launch Services crash fix (included in Agentic Awesome Skills)",
     },
@@ -342,14 +342,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/slovobot-pro/llms.txt",
         "sitemap": "https://websanya.github.io/slovobot-pro/sitemap.xml",
         "desc_en": (
-            "Telegram group bot written in Rust on PostgreSQL 19. 45 commands across seven modules "
-            "covering analytics, reputation, quote stickers rendered on CPU, daily awards, challenges, "
-            "and privacy controls."
+            "Telegram group bot in Rust backed by PostgreSQL 19 (45 commands across seven modules). "
+            "Tracks chat analytics and reputation, renders quote stickers on CPU, runs daily awards and "
+            "challenges, and includes per-user privacy controls."
         ),
         "desc_ru": (
-            "Групповой Telegram-бот на Rust и PostgreSQL 19, 45 команд в семи модулях. Аналитика, "
-            "репутация, стикеры-цитаты, которые рендерятся на CPU, ежедневные награды, испытания и "
-            "управление приватностью."
+            "Групповой Telegram-бот на Rust и PostgreSQL 19 (45 команд в семи модулях). Ведет аналитику "
+            "чата и репутацию, рендерит стикеры-цитаты на CPU, проводит ежедневные розыгрыши с испытаниями "
+            "и дает участникам управлять приватностью."
         ),
         "llms_summary": "Rust Telegram group bot on PostgreSQL 19 with 45 commands across seven modules, analytics, reputation, quote stickers rendered on CPU, daily awards, challenges, and privacy controls",
     },
@@ -368,14 +368,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/ironscribe/llms.txt",
         "sitemap": "https://websanya.github.io/ironscribe/sitemap.xml",
         "desc_en": (
-            "Self-hosted AI Dungeon Master bot in Rust for async D&D 5e games in Telegram chats. "
-            "Deterministic CSPRNG dice, clear turn windows with /pause and /resume, SQLite or "
-            "PostgreSQL 19 storage, Foundry and D&D Beyond JSON import, and 2D PNG battlemaps."
+            "Self-hosted AI Dungeon Master bot in Rust for async D&D 5e campaigns in Telegram groups. "
+            "Rolls deterministic CSPRNG dice, enforces turn windows with /pause and /resume, stores state "
+            "in SQLite or PostgreSQL 19, imports Foundry and D&D Beyond sheets, and renders 2D PNG battlemaps."
         ),
         "desc_ru": (
-            "Открытый ИИ-мастер на Rust для асинхронных партий D&D 5e в группах Telegram. "
-            "Честные кубы CSPRNG, окна хода с паузой и догонялкой, SQLite или PostgreSQL 19, "
-            "импорт листов из Foundry и D&D Beyond и 2D-карты боя в PNG."
+            "Серверный ИИ-мастер на Rust для асинхронных партий D&D 5e в группах Telegram. Бросает кубы на "
+            "CSPRNG, держит окна хода с командами /pause и /resume, работает на SQLite или PostgreSQL 19, "
+            "импортирует листы из Foundry и D&D Beyond и рисует 2D-карты боя в PNG."
         ),
         "llms_summary": "Self-hosted Rust AI Dungeon Master Telegram bot for async D&D 5e with deterministic CSPRNG dice, turn windows, SQLite or PostgreSQL 19, Foundry/D&D Beyond JSON import, and PNG battlemaps",
     },
@@ -386,7 +386,7 @@ PROJECTS = [
         "group": "ai-bots",
         "name_en": "station-suite",
         "name_ru": "station-suite",
-        "tags": ["Rust", "MCP", "Smart Speaker", "MIT"],
+        "tags": ["Rust", "MCP", "Smart speaker", "MIT"],
         "tags_ru": ["Rust", "MCP", "Умные колонки", "MIT"],
         "url_en": "https://websanya.github.io/station-suite/",
         "url_ru": "https://websanya.github.io/station-suite/ru/",
@@ -394,15 +394,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/station-suite/llms.txt",
         "sitemap": "https://websanya.github.io/station-suite/sitemap.xml",
         "desc_en": (
-            "Rust workspace for custom smart speakers: a hardware LED and telemetry daemon for Yandex "
-            "Station Midi and Lite 2 with ambient weather and European AQI cycling, plus a 10-tool "
-            "companion MCP server with RSS digests, Open-Meteo forecasts, and an optional two-way "
-            "Telegram pager."
+            "Rust services for custom Yandex Station Midi and Lite 2 speakers. Pairs a hardware LED and "
+            "telemetry daemon (ambient weather and European AQI) with a 10-tool MCP server for RSS "
+            "digests, Open-Meteo forecasts, and an optional two-way Telegram pager."
         ),
         "desc_ru": (
-            "Набор Rust-сервисов для кастомных умных колонок: аппаратный демон LED-панели и телеметрии "
-            "для Яндекс Станции Миди и Лайт 2 с циклом погоды и индекса AQI, плюс MCP-сервер на 10 "
-            "инструментов с дайджестами RSS, прогнозом Open-Meteo и опциональным Telegram-пейджером."
+            "Набор Rust-сервисов для кастомных Яндекс Станций Миди и Лайт 2. Включает демон LED-экрана "
+            "и телеметрии с циклом погоды и европейского индекса AQI, а также MCP-сервер на 10 "
+            "инструментов для RSS-дайджестов, прогнозов Open-Meteo и двустороннего Telegram-пейджера."
         ),
         "llms_summary": "Rust workspace for Yandex Station Midi and Lite 2 with LED ambient weather/AQI daemon and a 10-tool MCP companion server with RSS digests and optional two-way Telegram pager",
     },
@@ -421,14 +420,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/tg-mtproto-rss/llms.txt",
         "sitemap": "https://websanya.github.io/tg-mtproto-rss/sitemap.xml",
         "desc_en": (
-            "Read-only Telegram MTProto-to-RSS 2.0 bridge written in Rust on grammers. Serves public "
-            "and private channels over loopback HTTP with an encrypted session file, per-channel TTL "
-            "cache, and Prometheus metrics."
+            "Read-only Telegram MTProto-to-RSS 2.0 bridge in Rust built on grammers. Exposes public and "
+            "private channels over loopback HTTP with an encrypted session file, per-channel TTL cache, "
+            "and Prometheus metrics."
         ),
         "desc_ru": (
-            "Read-only мост из Telegram MTProto в RSS 2.0 на Rust и grammers. Отдает публичные и "
-            "приватные каналы по локальному HTTP с зашифрованным файлом сессии, кэшем с TTL на канал "
-            "и метриками Prometheus."
+            "Read-only мост из Telegram MTProto в RSS 2.0 на Rust и библиотеке grammers. Отдает ленты "
+            "публичных и приватных каналов по локальному HTTP, шифрует файл сессии на диске, кэширует "
+            "посты с TTL на канал и экспортирует метрики Prometheus."
         ),
         "llms_summary": "Read-only Rust Telegram MTProto-to-RSS 2.0 bridge on grammers for public and private channels over loopback HTTP with encrypted session and Prometheus metrics",
     },
@@ -447,14 +446,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/tonearm/llms.txt",
         "sitemap": "https://websanya.github.io/tonearm/sitemap.xml",
         "desc_en": (
-            "Headless Apple Music daemon in Rust with HTTP/Icecast MP3 stream (/live.mp3), "
-            "semantic REST/SSE API, built-in /mcp server, and ~100 ms /v1/voice webhook over "
-            "headless Chrome CDP and MusicKit JS v3."
+            "Headless Apple Music daemon in Rust that drives official MusicKit JS v3 inside headless "
+            "Chrome over CDP. Streams live MP3 over HTTP/Icecast (/live.mp3) and exposes a semantic "
+            "REST/SSE API, a built-in /mcp server, and a ~100 ms /v1/voice webhook."
         ),
         "desc_ru": (
-            "Headless-демон Apple Music на Rust с HTTP/Icecast MP3-потоком (/live.mp3), "
-            "semantic REST/SSE API, встроенным /mcp-сервером и быстрым /v1/voice webhook "
-            "поверх headless Chrome CDP и MusicKit JS v3."
+            "Демон Apple Music на Rust, который крутит официальный MusicKit JS v3 в безголовом Chrome "
+            "через CDP. Раздает живой MP3-поток по HTTP/Icecast (/live.mp3) и управляется через REST/SSE "
+            "API, встроенный сервер /mcp и быстрый голосовой вебхук /v1/voice (~100 мс)."
         ),
         "llms_summary": "Headless Rust Apple Music daemon with HTTP/Icecast MP3 stream, semantic REST/SSE, built-in MCP server, and fast voice webhook over Chrome CDP and MusicKit JS v3",
     },
@@ -466,10 +465,13 @@ COPY = {
     "en": {
         "title": "websanya Open Source | muOS, Rust, Go & Python Projects",
         "description": (
-            "Open-source projects by websanya. muOS themes and telemetry, a Rust PF guard for macOS, a "
-            "Telegram bot, Homebrew tooling, and draw.io Agent Skills."
+            "Open-source tools by Alexander Goncharov (websanya) for muOS handhelds, macOS/Windows/Linux "
+            "firewalls, VPN and Restic ops, Telegram bots, and MCP agents."
         ),
-        "og_alt": "websanya Open Source hub with muOS themes and telemetry, a Rust macOS PF guard, a Telegram bot, and Agent Skills",
+        "og_alt": (
+            "websanya Open Source hub with 15 projects across muOS handhelds, cross-platform Rust and "
+            "Python system tools, Telegram bots, and MCP servers"
+        ),
         "skip": "Skip to main content",
         "eyebrow": "Alexander Goncharov",
         # Plain strings are text; (chip, href, label) tuples become colored chip links.
@@ -480,8 +482,8 @@ COPY = {
             ".",
         ),
         "lead": (
-            "Small self-contained tools built for my own handhelds, servers, and engineering workflows. "
-            "Everything below is open source on GitHub with no cloud accounts or tracking."
+            "Small self-contained tools I build for my own handhelds, home servers, and daily engineering "
+            "work. Everything runs without cloud accounts or telemetry, and the source is on GitHub."
         ),
         "cta_site": "websanya.ru",
         "group_nav_label": "Primary navigation",
@@ -509,10 +511,13 @@ COPY = {
     "ru": {
         "title": "Открытые проекты websanya | muOS, Rust, Go и Python",
         "description": (
-            "Открытые проекты Александра Гончарова. Темы и телеметрия для muOS, Rust-страж PF на macOS, "
-            "Telegram-бот, Homebrew-tap и навыки ИИ-агентов для draw.io."
+            "Открытые проекты Александра Гончарова (websanya) для консолей muOS, файрволов "
+            "macOS/Windows/Linux, мониторинга VPN и Restic, ботов Telegram и MCP-агентов."
         ),
-        "og_alt": "Каталог открытых проектов websanya с темами и телеметрией для muOS, Rust-стражем PF, Telegram-ботом и навыками для ИИ-агентов",
+        "og_alt": (
+            "Каталог 15 открытых проектов websanya для консолей muOS, системных утилит "
+            "macOS/Windows/Linux, ботов Telegram и MCP-агентов"
+        ),
         "skip": "Перейти к основному содержимому",
         "eyebrow": "Александр Гончаров",
         "h1": (
@@ -522,8 +527,9 @@ COPY = {
             ".",
         ),
         "lead": (
-            "Небольшие самодостаточные инструменты, которые я делаю для своих портативных консолей, "
-            "серверов и рабочих задач. Все исходники открыты на GitHub, без облачных аккаунтов и трекеров."
+            "Небольшие самодостаточные утилиты, которые я пишу для своих портативных консолей, "
+            "домашних серверов и рабочих задач. Работают без облачных аккаунтов и трекеров, весь код "
+            "открыт на GitHub."
         ),
         "cta_site": "websanya.ru",
         "group_nav_label": "Основная навигация",
@@ -555,8 +561,15 @@ def e(val: str) -> str:
     return html.escape(str(val), quote=True)
 
 
+_SINGLE_LETTER_RU = re.compile(r"(?<!\w)([вксоуиаяВКСОУИАЯ]) (?=\S)")
+
+
 def plain_ascii_spaces(val: str) -> str:
     return str(val).replace("\u00a0", " ").replace("\u202f", " ")
+
+
+def nbsp_ru(val: str) -> str:
+    return _SINGLE_LETTER_RU.sub("\\1\u00a0", str(val))
 
 
 def projects_in_group(slug: str) -> list[dict]:
@@ -596,6 +609,7 @@ def build_json_ld(lang: str) -> str:
                     "description": proj["desc_ru"] if is_ru else proj["desc_en"],
                     "url": proj["url_ru"] if is_ru else proj["url_en"],
                     "codeRepository": proj["repo"],
+                    "author": {"@id": PERSON_ID},
                 },
             }
         )
@@ -631,7 +645,7 @@ def build_json_ld(lang: str) -> str:
                 "dateModified": LASTMOD,
                 "isPartOf": {"@id": f"{ORIGIN}#website"},
                 "author": {"@id": PERSON_ID},
-                "relatedLink": ["https://websanya.ru/", "https://github.com/websanya"],
+                "relatedLink": [ORIGIN if is_ru else RU_URL, "https://websanya.ru/", "https://github.com/websanya"],
                 "primaryImageOfPage": {
                     "@type": "ImageObject",
                     "url": og_img,
@@ -687,15 +701,17 @@ def build_html(lang: str) -> str:
             if h1_bits and h1_bits[-1].startswith("<a") and part[:1] in ",.":
                 h1_bits[-1] = f'<span class="nowrap">{h1_bits[-1]}{part[0]}</span>'
                 part = part[1:]
-            h1_bits.append(e(part))
+            h1_bits.append(e(nbsp_ru(part) if is_ru else part))
         else:
             lead = icon(chip_icons[part[0]], "chip-icon")
-            h1_bits.append(f'<a class="chip chip-{part[0]}" href="{part[1]}">{lead}{e(part[2])}</a>')
+            label = nbsp_ru(part[2]) if is_ru else part[2]
+            h1_bits.append(f'<a class="chip chip-{part[0]}" href="{part[1]}">{lead}{e(label)}</a>')
     h1_html = "".join(h1_bits)
 
     def render_slab(proj: dict) -> str:
         p_name = proj["name_ru"] if is_ru else proj["name_en"]
         p_desc = proj["desc_ru"] if is_ru else proj["desc_en"]
+        p_desc_body = nbsp_ru(p_desc) if is_ru else p_desc
         p_url = proj["url_ru"] if is_ru else proj["url_en"]
         tags = proj.get("tags_ru") if is_ru and proj.get("tags_ru") else proj["tags"]
         # Keep hyphenated names like "muos-theme-lint" on one line in the condensed display face. Longer
@@ -707,12 +723,12 @@ def build_html(lang: str) -> str:
         # The primary link (the site, or the repo when there is no site) covers the whole slab.
         repo_cls = "round" if p_url != proj["repo"] else "round round-primary"
         actions = (
-            f'<a class="{repo_cls}" href="{e(proj["repo"])}" aria-label="{e(p_name)}: {e(c["link_repo"])}" '
+            f'<a class="{repo_cls}" href="{e(proj["repo"])}" aria-label="{e(p_name)}, {e(c["link_repo"])}" '
             f'title="{e(c["link_repo"])}">{icon("github")}</a>'
         )
         if p_url != proj["repo"]:
             actions += (
-                f'<a class="round round-primary" href="{e(p_url)}" aria-label="{e(p_name)}: {e(c["link_landing"])}" '
+                f'<a class="round round-primary" href="{e(p_url)}" aria-label="{e(p_name)}, {e(c["link_landing"])}" '
                 f'title="{e(c["link_landing"])}">{icon("arrow-up-right")}</a>'
             )
 
@@ -731,7 +747,7 @@ def build_html(lang: str) -> str:
           <div class="slab-text">
             <h3>{name_html}</h3>
             <p class="slab-tags">{" · ".join(f'<span class="nowrap">{e(t)}</span>' for t in tags)}</p>
-            <p class="slab-desc">{e(p_desc)}</p>
+            <p class="slab-desc">{e(p_desc_body)}</p>
           </div>
           <div class="slab-actions">{actions}</div>
           <div class="slab-stage">{shots}</div>
@@ -741,7 +757,7 @@ def build_html(lang: str) -> str:
         f"""    <section class="group" id="group-{g["slug"]}" aria-labelledby="group-{g["slug"]}-title">
       <div class="group-head">
         {icon(g["icon"], "group-icon")}
-        <h2 id="group-{g["slug"]}-title">{e(g["name_ru"] if is_ru else g["name_en"])}</h2>
+        <h2 id="group-{g["slug"]}-title">{e(nbsp_ru(g["name_ru"]) if is_ru else g["name_en"])}</h2>
         <span class="group-count">{e(format_project_count(len(projects_in_group(g["slug"])), is_ru))}</span>
       </div>
       <div class="mosaic">
@@ -751,12 +767,14 @@ def build_html(lang: str) -> str:
         for g in GROUPS
     )
     machine_links = " · ".join(
-        f'<a href="{e(href)}" title="{e(note)}">{e(label)}</a>' for label, href, note in c["index_items"]
+        f'<a href="{e(href)}" title="{e(note)}">{e(nbsp_ru(label) if is_ru else label)}</a>'
+        for label, href, note in c["index_items"]
     )
     json_ld = build_json_ld(lang)
+    html_tag = '<html lang="ru" data-asset-base="../">' if is_ru else '<html lang="en">'
 
     return f"""<!DOCTYPE html>
-<html lang="{lang}">
+{html_tag}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -884,6 +902,7 @@ def build_404_html() -> str:
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="/styles.css">
@@ -1039,6 +1058,8 @@ def build_llms_txt() -> str:
 ### Identity and disambiguation
 - Canonical author entity Alexander Goncharov (`websanya`), main site `https://websanya.ru/`.
 - The `muos-neoretro`, `muos-observer`, `muos-theme-lint`, and `muos-device-lab` projects target MustardOS (`muOS`) Linux retro gaming handhelds (such as Anbernic RG40XX H) and have no affiliation with U.S. Navy MUOS satellites.
+- `throne-sentinel` is an independent companion firewall guard for `throneproj/Throne` (macOS PF, Windows WFP, Linux nftables) and has no affiliation with Sentinel dVPN.
+- `tonearm` (formerly `amcast`) is a playback and MCP bridge over official Apple MusicKit JS v3 with the user's own subscription, not a track downloader or DRM circumvention tool.
 
 Last updated `{LASTMOD}`.
 
@@ -1117,6 +1138,46 @@ def assert_head_hygiene(html_text: str, label: str) -> None:
             raise RuntimeError(f"{label}: forbidden {name} inside <head>")
 
 
+def assert_copy_hygiene(outputs: dict[Path, str]) -> None:
+    cli_flag_re = re.compile(r"(?<![A-Za-z0-9_])--[a-z][a-z0-9-]*")
+    html_comment_re = re.compile(r"<!--.*?-->", re.DOTALL)
+    for path, content in outputs.items():
+        rel = str(path.relative_to(REPO_ROOT))
+        if "\u202f" in content:
+            raise RuntimeError(f"{rel}: forbidden U+202F narrow NBSP")
+        if "\u2014" in content:
+            raise RuntimeError(f"{rel}: forbidden em dash (U+2014)")
+        cleaned = html_comment_re.sub("", content)
+        cleaned = cli_flag_re.sub("", cleaned)
+        if "--" in cleaned:
+            raise RuntimeError(f"{rel}: forbidden double hyphen '--' in prose")
+
+    for ru_path in (SITE_DIR / "ru" / "index.html", SITE_DIR / "ru" / "index.md"):
+        text = outputs[ru_path]
+        if "ё" in text or "Ё" in text:
+            raise RuntimeError(f"{ru_path.relative_to(REPO_ROOT)}: forbidden Cyrillic yo")
+
+    for plain_path in (
+        SITE_DIR / "index.md",
+        SITE_DIR / "ru" / "index.md",
+        SITE_DIR / "llms.txt",
+        SITE_DIR / "sitemap.xml",
+        SITE_DIR / "hub-sitemap.xml",
+    ):
+        if "\u00a0" in outputs[plain_path]:
+            raise RuntimeError(f"{plain_path.relative_to(REPO_ROOT)}: forbidden U+00A0 in plain/XML output")
+
+    cards_dir = SITE_DIR / "assets" / "cards"
+    referenced = {img for pair in CARD_IMAGES.values() for img in pair}
+    for img in sorted(referenced):
+        if not (cards_dir / img).is_file():
+            raise RuntimeError(f"site/assets/cards/{img}: referenced in scripts/media.py but missing on disk")
+    existing = {p.name for p in cards_dir.glob("*.webp")}
+    orphans = sorted(existing - referenced)
+    if orphans:
+        raise RuntimeError(f"site/assets/cards/: unreferenced webp files: {', '.join(orphans)}")
+
+
 def build_fonts_css() -> str:
     """Declare self-hosted Sofia Sans WOFF2 subsets with font-display: swap so fonts stay
     cacheable and never bloat the render-blocking CSS with base64 payloads."""
@@ -1156,6 +1217,7 @@ def main() -> int:
 
     for key in (SITE_DIR / "index.html", SITE_DIR / "ru" / "index.html", SITE_DIR / "404.html"):
         assert_head_hygiene(outputs[key], str(key.relative_to(REPO_ROOT)))
+    assert_copy_hygiene(outputs)
 
     stale = []
     for path, content in outputs.items():

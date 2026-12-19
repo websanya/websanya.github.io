@@ -5,7 +5,7 @@ PROJECTS = [
     ('muos-observer', 'muos-observer-light.webp', 'muos-observer-dark.webp', 'muos-observer', 'Go · SQLite · Prometheus · Grafana'),
     ('muos-theme-lint', 'muos-theme-lint.webp', 'muos-theme-lint-dark.webp', 'muos-theme-lint', 'Python CLI · GitHub Action · PlutoSVG'),
     ('muos-device-lab', 'muos-device-lab-light.webp', 'muos-device-lab.webp', 'muos-device-lab', 'Python · SSH · evemu-event'),
-    ('throne-sentinel', 'throne-sentinel-light.webp', 'throne-sentinel.webp', 'throne-sentinel', 'Rust · macOS PF · Menu Bar'),
+    ('throne-sentinel', 'throne-sentinel-light.webp', 'throne-sentinel.webp', 'throne-sentinel', 'Rust · PF / WFP / nftables'),
     ('homebrew-tap', 'homebrew-tap.webp', 'homebrew-tap-dark.webp', 'homebrew-tap', 'Ruby · Homebrew Tap'),
     ('backup-proof', 'backup-proof-light.webp', 'backup-proof-dark.webp', 'backup-proof', 'Python 3.12+ · Restic · Prometheus'),
     ('fleet-vpn-telemetry', 'fleet-vpn-telemetry-light.webp', 'fleet-vpn-telemetry-dark.webp', 'fleet-vpn-telemetry', 'Python 3.12+ · WG · AWG · VLESS · TrustTunnel'),

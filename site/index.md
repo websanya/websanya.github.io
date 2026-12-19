@@ -1,6 +1,6 @@
 # I build tools for muOS handhelds, macOS & servers, and AI agents & bots. All open source on GitHub.
 
-> Small self-contained tools built for my own handhelds, servers, and engineering workflows. Everything below is open source on GitHub with no cloud accounts or tracking.
+> Small self-contained tools I build for my own handhelds, home servers, and daily engineering work. Everything runs without cloud accounts or telemetry, and the source is on GitHub.
 
 - [Canonical page](https://websanya.github.io/)
 - [Root llms.txt](https://websanya.github.io/llms.txt)
@@ -10,7 +10,7 @@
 
 ### NeoRetro for muOS
 
-Dark and Light theme pair for muOS (MustardOS) 2606.0 Andromeda with separate native layouts across five handheld resolutions (640x480 to 1280x720), horizontal Explore carousel, opaque in-game HUD overlays, and an optional Companion pack installed without SSH.
+Dark and Light theme pair for muOS (MustardOS) 2606.0 Andromeda. Ships separate native layouts for five handheld resolutions (640x480 to 1280x720), a horizontal Explore carousel, opaque in-game HUD overlays, and an optional Companion pack installed without SSH.
 
 - [Landing & docs](https://websanya.github.io/muos-neoretro/)
 - [GitHub repo](https://github.com/websanya/muos-neoretro)
@@ -18,7 +18,7 @@ Dark and Light theme pair for muOS (MustardOS) 2606.0 Andromeda with separate na
 
 ### muos-observer
 
-Self-hosted playtime tracker for muOS Andromeda handhelds, written in Go with SQLite. Renders shareable 1080x1350 summary cards, syncs RetroAchievements, and measures overnight battery drain in sleep mode. Exports to Prometheus, Grafana, Zabbix, and Loki without microSD writes.
+Self-hosted playtime and battery tracker for muOS Andromeda handhelds, written in Go with SQLite. Renders 1080x1350 summary cards, syncs RetroAchievements, measures overnight sleep drain, and exports metrics to Prometheus, Grafana, Zabbix, and Loki without microSD writes.
 
 - [Landing & docs](https://websanya.github.io/muos-observer/)
 - [GitHub repo](https://github.com/websanya/muos-observer)
@@ -26,13 +26,13 @@ Self-hosted playtime tracker for muOS Andromeda handhelds, written in Go with SQ
 
 ### muos-theme-lint
 
-Static validator and PlutoSVG glyph compatibility linter for muOS themes. Ships as a Python CLI and a GitHub Action with no runtime dependencies.
+Checks muOS theme configs and tests SVG icons for PlutoSVG glyph compatibility. Runs as a Python CLI and a GitHub Action with zero runtime dependencies.
 
 - [GitHub repo](https://github.com/websanya/muos-theme-lint)
 
 ### muos-device-lab
 
-Dependency-free remote E2E QA harness on Python 3.12+ for muOS handhelds over SSH. Drives input via evemu-event and captures screens via screen.sh. Verified on Anbernic RG40XX H.
+Remote E2E QA harness for muOS handhelds over SSH on Python 3.12+ with no third-party packages. Injects input via evemu-event and grabs screenshots via screen.sh (verified on Anbernic RG40XX H).
 
 - [GitHub repo](https://github.com/websanya/muos-device-lab)
 
@@ -40,7 +40,7 @@ Dependency-free remote E2E QA harness on Python 3.12+ for muOS handhelds over SS
 
 ### throne-sentinel
 
-Fail-closed PF firewall guard for macOS that blocks network traffic on failure, with a menu-bar controller, localhost Battle-Card UI, CLI, and SHA-256 verified release updater for Throne headless. Written in Rust, no Electron.
+Fail-closed firewall guard for Throne headless on macOS (PF), Windows (WFP), and Linux (nftables). Cuts external traffic if the tunnel drops. Includes a tray controller, localhost Battle-Card UI, CLI, and SHA-256 verified updater in Rust without Electron.
 
 - [Landing & docs](https://websanya.github.io/throne-sentinel/)
 - [GitHub repo](https://github.com/websanya/throne-sentinel)
@@ -48,13 +48,13 @@ Fail-closed PF firewall guard for macOS that blocks network traffic on failure, 
 
 ### homebrew-tap
 
-Homebrew tap for my tools. For now it ships only throne-sentinel (brew install websanya/tap/throne-sentinel).
+My Homebrew tap for macOS CLI and menu-bar tools. Currently distributes throne-sentinel (brew install websanya/tap/throne-sentinel).
 
 - [GitHub repo](https://github.com/websanya/homebrew-tap)
 
 ### backup-proof
 
-Zero-dependency Python 3.12+ CLI that verifies Restic snapshot freshness, checks required files inside the latest snapshot, and flags local config drift. Outputs JSON, Prometheus textfile metrics, and no-redirect Healthchecks pings.
+Python 3.12+ CLI with no external dependencies. Checks Restic snapshot age, verifies required files inside the latest backup, and catches local config drift. Writes JSON, Prometheus textfile metrics, and no-redirect Healthchecks pings.
 
 - [Landing & docs](https://websanya.github.io/backup-proof/)
 - [GitHub repo](https://github.com/websanya/backup-proof)
@@ -62,7 +62,7 @@ Zero-dependency Python 3.12+ CLI that verifies Restic snapshot freshness, checks
 
 ### fleet-vpn-telemetry
 
-Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel with direct/relay path separation, JSON, Zabbix LLD, and Prometheus textfile outputs.
+Collects per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel on Python 3.12+ with zero dependencies. Splits direct and relay traffic paths and writes JSON, Zabbix LLD, and Prometheus textfile metrics.
 
 - [Landing & docs](https://websanya.github.io/fleet-vpn-telemetry/)
 - [GitHub repo](https://github.com/websanya/fleet-vpn-telemetry)
@@ -70,7 +70,7 @@ Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry acro
 
 ### grafana-dashboard-linter
 
-Zero-dependency Python 3.12+ static linter, GitHub Action, and pre-commit hook for Grafana dashboard JSON files. Catches broken /d/<uid> links, gridPos overlaps, datasource issues, Light/Dark contrast hazards, and opt-in 390px mobile rules with SARIF 2.1.0 output.
+Static linter for Grafana dashboard JSON on Python 3.12+ with no dependencies (CLI, GitHub Action, and pre-commit hook). Flags broken /d/<uid> links, gridPos overlaps, bad datasources, Light/Dark contrast issues, and optional 390px mobile rules in SARIF 2.1.0.
 
 - [Landing & docs](https://websanya.github.io/grafana-dashboard-linter/)
 - [GitHub repo](https://github.com/websanya/grafana-dashboard-linter)
@@ -80,7 +80,7 @@ Zero-dependency Python 3.12+ static linter, GitHub Action, and pre-commit hook f
 
 ### drawio-diagrams
 
-Agent skill for editable .drawio diagrams: C4 architecture, UML sequence, ER from SQL DDL, DFD, workflows, and slides. Non-crossing orthogonal routing, WCAG 1.4.11 contrast checks, native Electron XML, --export-only edit preservation, and a macOS Launch Services crash fix. Included in Agentic Awesome Skills.
+Agent skill that builds editable .drawio diagrams (C4 architecture, UML sequence, ER from SQL DDL, DFD, workflows, and slides). Routes orthogonal edges without crossings, checks WCAG 1.4.11 contrast, writes native Electron XML with --export-only, and works around the macOS Launch Services crash. Listed in Agentic Awesome Skills.
 
 - [Landing & docs](https://websanya.github.io/drawio-diagrams/)
 - [GitHub repo](https://github.com/websanya/drawio-diagrams)
@@ -88,7 +88,7 @@ Agent skill for editable .drawio diagrams: C4 architecture, UML sequence, ER fro
 
 ### slovobot-pro
 
-Telegram group bot written in Rust on PostgreSQL 19. 45 commands across seven modules covering analytics, reputation, quote stickers rendered on CPU, daily awards, challenges, and privacy controls.
+Telegram group bot in Rust backed by PostgreSQL 19 (45 commands across seven modules). Tracks chat analytics and reputation, renders quote stickers on CPU, runs daily awards and challenges, and includes per-user privacy controls.
 
 - [Landing & docs](https://websanya.github.io/slovobot-pro/)
 - [GitHub repo](https://github.com/websanya/slovobot-pro)
@@ -96,7 +96,7 @@ Telegram group bot written in Rust on PostgreSQL 19. 45 commands across seven mo
 
 ### Ironscribe
 
-Self-hosted AI Dungeon Master bot in Rust for async D&D 5e games in Telegram chats. Deterministic CSPRNG dice, clear turn windows with /pause and /resume, SQLite or PostgreSQL 19 storage, Foundry and D&D Beyond JSON import, and 2D PNG battlemaps.
+Self-hosted AI Dungeon Master bot in Rust for async D&D 5e campaigns in Telegram groups. Rolls deterministic CSPRNG dice, enforces turn windows with /pause and /resume, stores state in SQLite or PostgreSQL 19, imports Foundry and D&D Beyond sheets, and renders 2D PNG battlemaps.
 
 - [Landing & docs](https://websanya.github.io/ironscribe/)
 - [GitHub repo](https://github.com/websanya/ironscribe)
@@ -104,7 +104,7 @@ Self-hosted AI Dungeon Master bot in Rust for async D&D 5e games in Telegram cha
 
 ### station-suite
 
-Rust workspace for custom smart speakers: a hardware LED and telemetry daemon for Yandex Station Midi and Lite 2 with ambient weather and European AQI cycling, plus a 10-tool companion MCP server with RSS digests, Open-Meteo forecasts, and an optional two-way Telegram pager.
+Rust services for custom Yandex Station Midi and Lite 2 speakers. Pairs a hardware LED and telemetry daemon (ambient weather and European AQI) with a 10-tool MCP server for RSS digests, Open-Meteo forecasts, and an optional two-way Telegram pager.
 
 - [Landing & docs](https://websanya.github.io/station-suite/)
 - [GitHub repo](https://github.com/websanya/station-suite)
@@ -112,7 +112,7 @@ Rust workspace for custom smart speakers: a hardware LED and telemetry daemon fo
 
 ### tg-mtproto-rss
 
-Read-only Telegram MTProto-to-RSS 2.0 bridge written in Rust on grammers. Serves public and private channels over loopback HTTP with an encrypted session file, per-channel TTL cache, and Prometheus metrics.
+Read-only Telegram MTProto-to-RSS 2.0 bridge in Rust built on grammers. Exposes public and private channels over loopback HTTP with an encrypted session file, per-channel TTL cache, and Prometheus metrics.
 
 - [Landing & docs](https://websanya.github.io/tg-mtproto-rss/)
 - [GitHub repo](https://github.com/websanya/tg-mtproto-rss)
@@ -120,7 +120,7 @@ Read-only Telegram MTProto-to-RSS 2.0 bridge written in Rust on grammers. Serves
 
 ### tonearm
 
-Headless Apple Music daemon in Rust with HTTP/Icecast MP3 stream (/live.mp3), semantic REST/SSE API, built-in /mcp server, and ~100 ms /v1/voice webhook over headless Chrome CDP and MusicKit JS v3.
+Headless Apple Music daemon in Rust that drives official MusicKit JS v3 inside headless Chrome over CDP. Streams live MP3 over HTTP/Icecast (/live.mp3) and exposes a semantic REST/SSE API, a built-in /mcp server, and a ~100 ms /v1/voice webhook.
 
 - [Landing & docs](https://websanya.github.io/tonearm/)
 - [GitHub repo](https://github.com/websanya/tonearm)
