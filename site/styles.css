@@ -143,6 +143,7 @@ svg { display: block; flex: none; }
 .slab-grafana-dashboard-linter { --slab: #ff8b4d; }
 .slab-station-suite { --slab: #c58cff; }
 .slab-tg-mtproto-rss { --slab: #ffa53a; }
+.slab-amcast { --slab: #fa586a; }
 
 /* Slab: icon and links on top, text, then the screenshot sliding out of the bottom-right corner. */
 .slab {
