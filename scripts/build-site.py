@@ -24,7 +24,7 @@ SITE_DIR = REPO_ROOT / "site"
 
 ORIGIN = "https://websanya.github.io/"
 RU_URL = "https://websanya.github.io/ru/"
-LASTMOD = "2026-12-20"
+LASTMOD = "2026-12-21"
 
 PERSON_ID = "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
 EXTERNAL_PROFILES = [
@@ -314,18 +314,15 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/drawio-diagrams/llms.txt",
         "sitemap": "https://websanya.github.io/drawio-diagrams/sitemap.xml",
         "desc_en": (
-            "Agent skill that builds editable .drawio diagrams (C4 architecture, UML sequence, ER from SQL "
-            "DDL, DFD, workflows, and slides). Routes orthogonal edges without crossings, checks WCAG "
-            "1.4.11 contrast, writes native Electron XML with --export-only, and works around the macOS "
-            "Launch Services crash. Listed in Agentic Awesome Skills."
+            "An agent skill for creating editable draw.io diagrams. It checks for crossed connectors, "
+            "overlapping shapes and contrast issues. It supports C4 and UML diagrams and can build "
+            "entity relationship diagrams from SQL DDL."
         ),
         "desc_ru": (
-            "Навык для ИИ-агентов, который собирает редактируемые схемы .drawio (C4, UML sequence, ER из "
-            "SQL DDL, DFD, workflow и слайды). Разводит ортогональные связи без пересечений, проверяет "
-            "контраст WCAG 1.4.11, пишет нативный XML с режимом --export-only и обходит падение Launch "
-            "Services на macOS. Входит в Agentic Awesome Skills."
+            "Навык для ИИ-агентов, который создает редактируемые схемы в draw.io. Проверяет пересечения "
+            "линий, наложения блоков и контраст. Поддерживает C4, UML и построение ER-диаграмм по SQL DDL."
         ),
-        "llms_summary": "Agent skill for editable .drawio diagrams (C4, UML sequence, ER from SQL DDL, DFD, workflows, slides) with non-crossing routing, WCAG 1.4.11 contrast checks, native Electron XML, --export-only, and a macOS Launch Services crash fix (included in Agentic Awesome Skills)",
+        "llms_summary": "Agent skill for editable draw.io diagrams (C4, UML sequence, ER from SQL DDL, DFD, workflows and slides) with checks for crossed connectors, overlapping shapes and contrast",
     },
     {
         "slug": "slovobot-pro",
@@ -342,16 +339,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/slovobot-pro/llms.txt",
         "sitemap": "https://websanya.github.io/slovobot-pro/sitemap.xml",
         "desc_en": (
-            "Telegram group bot in Rust backed by PostgreSQL 19 (45 commands across seven modules). "
-            "Tracks chat analytics and reputation, renders quote stickers on CPU, runs daily awards and "
-            "challenges, and includes per-user privacy controls."
+            "A Telegram group bot that turns messages into quote stickers, tracks reputation and "
+            "sums up the day. The bot operator can enable a Mini App with chat statistics."
         ),
         "desc_ru": (
-            "Групповой Telegram-бот на Rust и PostgreSQL 19 (45 команд в семи модулях). Ведет аналитику "
-            "чата и репутацию, рендерит стикеры-цитаты на CPU, проводит ежедневные розыгрыши с испытаниями "
-            "и дает участникам управлять приватностью."
+            "Telegram-бот для групповых чатов. Делает из сообщений стикеры с цитатами, ведет рейтинг "
+            "участников и присылает сводку дня. Владелец бота может включить Mini App со статистикой чата."
         ),
-        "llms_summary": "Rust Telegram group bot on PostgreSQL 19 with 45 commands across seven modules, analytics, reputation, quote stickers rendered on CPU, daily awards, challenges, and privacy controls",
+        "llms_summary": "Telegram group bot in Rust with quote stickers, reputation, daily summaries and an optional Mini App for chat statistics",
     },
     {
         "slug": "ironscribe",
@@ -368,16 +363,14 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/ironscribe/llms.txt",
         "sitemap": "https://websanya.github.io/ironscribe/sitemap.xml",
         "desc_en": (
-            "Self-hosted AI Dungeon Master bot in Rust for async D&D 5e campaigns in Telegram groups. "
-            "Rolls deterministic CSPRNG dice, enforces turn windows with /pause and /resume, stores state "
-            "in SQLite or PostgreSQL 19, imports Foundry and D&D Beyond sheets, and renders 2D PNG battlemaps."
+            "A Telegram bot for asynchronous D&D 5e games. An AI Dungeon Master narrates scenes "
+            "while the Rust engine rolls the dice, applies the rules and tracks turns."
         ),
         "desc_ru": (
-            "Серверный ИИ-мастер на Rust для асинхронных партий D&D 5e в группах Telegram. Бросает кубы на "
-            "CSPRNG, держит окна хода с командами /pause и /resume, работает на SQLite или PostgreSQL 19, "
-            "импортирует листы из Foundry и D&D Beyond и рисует 2D-карты боя в PNG."
+            "Telegram-бот для асинхронных партий в D&D 5e. ИИ-мастер описывает сцены, а движок на Rust "
+            "бросает кубики, применяет правила и следит за очередностью ходов."
         ),
-        "llms_summary": "Self-hosted Rust AI Dungeon Master Telegram bot for async D&D 5e with deterministic CSPRNG dice, turn windows, SQLite or PostgreSQL 19, Foundry/D&D Beyond JSON import, and PNG battlemaps",
+        "llms_summary": "Self-hosted Telegram bot for asynchronous D&D 5e games. An AI Dungeon Master narrates scenes and the Rust engine handles dice rolls, rules, turn windows and PNG battlemaps",
     },
     {
         "slug": "station-suite",
@@ -508,8 +501,8 @@ COPY = {
             ".",
         ),
         "lead": (
-            "Small self-contained tools I build for my own handhelds, home servers, and daily engineering "
-            "work. Everything runs without cloud accounts or telemetry, and the source is on GitHub."
+            "These are the projects I build for my handhelds, home servers and day-to-day engineering work. "
+            "Each project links to its source code and setup instructions."
         ),
         "cta_site": "websanya.ru",
         "group_nav_label": "Primary navigation",
@@ -553,9 +546,8 @@ COPY = {
             ".",
         ),
         "lead": (
-            "Небольшие самодостаточные утилиты, которые я пишу для своих портативных консолей, "
-            "домашних серверов и рабочих задач. Работают без облачных аккаунтов и трекеров, весь код "
-            "открыт на GitHub."
+            "Здесь собраны мои проекты для портативных консолей, домашних серверов и повседневной работы. "
+            "У каждого проекта есть ссылка на исходный код и инструкция по запуску."
         ),
         "cta_site": "websanya.ru",
         "group_nav_label": "Основная навигация",

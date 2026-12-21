@@ -8,7 +8,7 @@
 - `throne-sentinel` is an independent companion firewall guard for `throneproj/Throne` (macOS PF, Windows WFP, Linux nftables) and has no affiliation with Sentinel dVPN.
 - `tonearm` (formerly `amcast`) is a playback and MCP bridge over official Apple MusicKit JS v3 with the user's own subscription, not a track downloader or DRM circumvention tool.
 
-Last updated `2026-12-20`.
+Last updated `2026-12-21`.
 
 ## muOS handhelds
 - [NeoRetro for muOS](https://websanya.github.io/muos-neoretro/): Dark and Light themes for muOS 2606.0 Andromeda across 5 native resolutions plus optional Companion pack installed without SSH
@@ -24,9 +24,9 @@ Last updated `2026-12-20`.
 - [grafana-dashboard-linter](https://websanya.github.io/grafana-dashboard-linter/): Zero-dependency Python 3.12+ static linter, GitHub Action, and pre-commit hook for Grafana dashboard JSON with broken link, gridPos, Light/Dark contrast, mobile 390px rules, and SARIF 2.1.0 output
 
 ## AI agents and bots
-- [drawio-diagrams](https://websanya.github.io/drawio-diagrams/): Agent skill for editable .drawio diagrams (C4, UML sequence, ER from SQL DDL, DFD, workflows, slides) with non-crossing routing, WCAG 1.4.11 contrast checks, native Electron XML, --export-only, and a macOS Launch Services crash fix (included in Agentic Awesome Skills)
-- [slovobot-pro](https://websanya.github.io/slovobot-pro/): Rust Telegram group bot on PostgreSQL 19 with 45 commands across seven modules, analytics, reputation, quote stickers rendered on CPU, daily awards, challenges, and privacy controls
-- [Ironscribe](https://websanya.github.io/ironscribe/): Self-hosted Rust AI Dungeon Master Telegram bot for async D&D 5e with deterministic CSPRNG dice, turn windows, SQLite or PostgreSQL 19, Foundry/D&D Beyond JSON import, and PNG battlemaps
+- [drawio-diagrams](https://websanya.github.io/drawio-diagrams/): Agent skill for editable draw.io diagrams (C4, UML sequence, ER from SQL DDL, DFD, workflows and slides) with checks for crossed connectors, overlapping shapes and contrast
+- [slovobot-pro](https://websanya.github.io/slovobot-pro/): Telegram group bot in Rust with quote stickers, reputation, daily summaries and an optional Mini App for chat statistics
+- [Ironscribe](https://websanya.github.io/ironscribe/): Self-hosted Telegram bot for asynchronous D&D 5e games. An AI Dungeon Master narrates scenes and the Rust engine handles dice rolls, rules, turn windows and PNG battlemaps
 - [station-suite](https://websanya.github.io/station-suite/): Rust workspace for Yandex Station Midi and Lite 2 with LED ambient weather/AQI daemon and a 10-tool MCP companion server with RSS digests and optional two-way Telegram pager
 - [tonearm](https://websanya.github.io/tonearm/): Headless Rust Apple Music daemon with HTTP/Icecast MP3 stream, semantic REST/SSE, built-in MCP server, and fast voice webhook over Chrome CDP and MusicKit JS v3
 - [tg-mtproto-rss](https://websanya.github.io/tg-mtproto-rss/): Read-only Rust Telegram MTProto-to-RSS 2.0 bridge on grammers for public and private channels over loopback HTTP with encrypted session and Prometheus metrics

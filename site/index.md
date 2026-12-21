@@ -1,6 +1,6 @@
 # I build tools for muOS handhelds, macOS & servers, and AI agents & bots. All open source on GitHub.
 
-> Small self-contained tools I build for my own handhelds, home servers, and daily engineering work. Everything runs without cloud accounts or telemetry, and the source is on GitHub.
+> These are the projects I build for my handhelds, home servers and day-to-day engineering work. Each project links to its source code and setup instructions.
 
 - [Canonical page](https://websanya.github.io/)
 - [Root llms.txt](https://websanya.github.io/llms.txt)
@@ -80,7 +80,7 @@ Static linter for Grafana dashboard JSON on Python 3.12+ with no dependencies (C
 
 ### drawio-diagrams
 
-Agent skill that builds editable .drawio diagrams (C4 architecture, UML sequence, ER from SQL DDL, DFD, workflows, and slides). Routes orthogonal edges without crossings, checks WCAG 1.4.11 contrast, writes native Electron XML with --export-only, and works around the macOS Launch Services crash. Listed in Agentic Awesome Skills.
+An agent skill for creating editable draw.io diagrams. It checks for crossed connectors, overlapping shapes and contrast issues. It supports C4 and UML diagrams and can build entity relationship diagrams from SQL DDL.
 
 - [Landing & docs](https://websanya.github.io/drawio-diagrams/)
 - [GitHub repo](https://github.com/websanya/drawio-diagrams)
@@ -88,7 +88,7 @@ Agent skill that builds editable .drawio diagrams (C4 architecture, UML sequence
 
 ### slovobot-pro
 
-Telegram group bot in Rust backed by PostgreSQL 19 (45 commands across seven modules). Tracks chat analytics and reputation, renders quote stickers on CPU, runs daily awards and challenges, and includes per-user privacy controls.
+A Telegram group bot that turns messages into quote stickers, tracks reputation and sums up the day. The bot operator can enable a Mini App with chat statistics.
 
 - [Landing & docs](https://websanya.github.io/slovobot-pro/)
 - [GitHub repo](https://github.com/websanya/slovobot-pro)
@@ -96,7 +96,7 @@ Telegram group bot in Rust backed by PostgreSQL 19 (45 commands across seven mod
 
 ### Ironscribe
 
-Self-hosted AI Dungeon Master bot in Rust for async D&D 5e campaigns in Telegram groups. Rolls deterministic CSPRNG dice, enforces turn windows with /pause and /resume, stores state in SQLite or PostgreSQL 19, imports Foundry and D&D Beyond sheets, and renders 2D PNG battlemaps.
+A Telegram bot for asynchronous D&D 5e games. An AI Dungeon Master narrates scenes while the Rust engine rolls the dice, applies the rules and tracks turns.
 
 - [Landing & docs](https://websanya.github.io/ironscribe/)
 - [GitHub repo](https://github.com/websanya/ironscribe)
