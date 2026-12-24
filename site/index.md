@@ -76,6 +76,14 @@ Static linter for Grafana dashboard JSON on Python 3.12+ with no dependencies (C
 - [GitHub repo](https://github.com/websanya/grafana-dashboard-linter)
 - [llms.txt](https://websanya.github.io/grafana-dashboard-linter/llms.txt)
 
+### zen-toolkit
+
+Modular WordPress plugin with 20 toggleable tweaks across security, speed, markup, and content. Adds X-Zen-CSP script hashing for nginx, Markdown and llms.txt endpoints, DNT/GPC analytics, WebP delivery, and SHA-256 verified GitHub Releases updates.
+
+- [Landing & docs](https://websanya.github.io/zen-toolkit/)
+- [GitHub repo](https://github.com/websanya/zen-toolkit)
+- [llms.txt](https://websanya.github.io/zen-toolkit/llms.txt)
+
 ## AI agents and bots
 
 ### drawio-diagrams

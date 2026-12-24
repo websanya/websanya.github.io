@@ -24,7 +24,7 @@ SITE_DIR = REPO_ROOT / "site"
 
 ORIGIN = "https://websanya.github.io/"
 RU_URL = "https://websanya.github.io/ru/"
-LASTMOD = "2026-12-21"
+LASTMOD = "2026-12-24"
 
 PERSON_ID = "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
 EXTERNAL_PROFILES = [
@@ -47,9 +47,9 @@ CSP_POLICY = (
 )
 
 LLMS_QUOTE = (
-    "Catalog of 16 open-source projects by Alexander Goncharov (websanya) in Rust, Go, and Python. "
+    "Catalog of 17 open-source projects by Alexander Goncharov (websanya) in Rust, Go, Python, and PHP. "
     "Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, "
-    "Restic, WireGuard/VLESS, and Grafana ops CLIs, a draw.io agent skill, Telegram bots and crates, "
+    "Restic, WireGuard/VLESS, Grafana, and WordPress ops tools, a draw.io agent skill, Telegram bots and crates, "
     "smart-speaker and Apple Music MCP daemons. Static Pages, zero tracking."
 )
 
@@ -227,7 +227,7 @@ PROJECTS = [
     {
         "slug": "backup-proof",
         "icon": "hard-drives",
-        "span": 4,
+        "span": 6,
         "group": "macos-system",
         "name_en": "backup-proof",
         "name_ru": "backup-proof",
@@ -252,7 +252,7 @@ PROJECTS = [
     {
         "slug": "fleet-vpn-telemetry",
         "icon": "pulse",
-        "span": 4,
+        "span": 6,
         "group": "macos-system",
         "name_en": "fleet-vpn-telemetry",
         "name_ru": "fleet-vpn-telemetry",
@@ -277,7 +277,7 @@ PROJECTS = [
     {
         "slug": "grafana-dashboard-linter",
         "icon": "gauge",
-        "span": 4,
+        "span": 6,
         "group": "macos-system",
         "name_en": "grafana-dashboard-linter",
         "name_ru": "grafana-dashboard-linter",
@@ -298,6 +298,32 @@ PROJECTS = [
             "проблемы контраста Light/Dark и мобильные правила 390px с отчетом в SARIF 2.1.0."
         ),
         "llms_summary": "Zero-dependency Python 3.12+ static linter, GitHub Action, and pre-commit hook for Grafana dashboard JSON with broken link, gridPos, Light/Dark contrast, mobile 390px rules, and SARIF 2.1.0 output",
+    },
+    {
+        "slug": "zen-toolkit",
+        "icon": "sliders-horizontal",
+        "span": 6,
+        "group": "macos-system",
+        "name_en": "zen-toolkit",
+        "name_ru": "zen-toolkit",
+        "tags": ["PHP 8.0+", "WordPress 6.0+", "CSP / Markdown", "GPL-2.0+"],
+        "tags_ru": ["PHP 8.0+", "WordPress 6.0+", "CSP / Markdown", "GPL-2.0+"],
+        "url_en": "https://websanya.github.io/zen-toolkit/",
+        "url_ru": "https://websanya.github.io/zen-toolkit/ru/",
+        "repo": "https://github.com/websanya/zen-toolkit",
+        "llms_txt": "https://websanya.github.io/zen-toolkit/llms.txt",
+        "sitemap": "https://websanya.github.io/zen-toolkit/sitemap.xml",
+        "desc_en": (
+            "Modular WordPress plugin with 20 toggleable tweaks across security, speed, markup, and "
+            "content. Adds X-Zen-CSP script hashing for nginx, Markdown and llms.txt endpoints, DNT/GPC "
+            "analytics, WebP delivery, and SHA-256 verified GitHub Releases updates."
+        ),
+        "desc_ru": (
+            "Модульный плагин WordPress с 20 переключаемыми модулями для безопасности, скорости, разметки "
+            "и текстов. Добавляет хеши X-Zen-CSP для nginx, Markdown и llms.txt, аналитику с DNT/GPC, "
+            "отдачу WebP и обновления из GitHub Releases с проверкой SHA-256."
+        ),
+        "llms_summary": "Modular WordPress plugin with 20 toggleable tweaks for nginx X-Zen-CSP hashing, Markdown and llms.txt endpoints, DNT/GPC analytics, WebP delivery, and SHA-256 verified GitHub Releases updates",
     },
     {
         "slug": "drawio-diagrams",
@@ -488,7 +514,7 @@ COPY = {
             "firewalls, VPN and Restic ops, Telegram bots, and MCP agents."
         ),
         "og_alt": (
-            "websanya Open Source hub with 16 projects across muOS handhelds, cross-platform Rust and "
+            "websanya Open Source hub with 17 projects across muOS handhelds, cross-platform Rust and "
             "Python system tools, Telegram bots, and MCP servers"
         ),
         "skip": "Skip to main content",
@@ -534,7 +560,7 @@ COPY = {
             "macOS/Windows/Linux, мониторинга VPN и Restic, ботов Telegram и MCP-агентов."
         ),
         "og_alt": (
-            "Каталог 16 открытых проектов websanya для консолей muOS, системных утилит "
+            "Каталог 17 открытых проектов websanya для консолей muOS, системных утилит "
             "macOS/Windows/Linux, ботов Telegram и MCP-агентов"
         ),
         "skip": "Перейти к основному содержимому",

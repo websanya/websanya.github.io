@@ -76,6 +76,14 @@ CLI-утилита на Python 3.12+ без внешних зависимост�
 - [Репозиторий GitHub](https://github.com/websanya/grafana-dashboard-linter)
 - [llms.txt](https://websanya.github.io/grafana-dashboard-linter/llms.txt)
 
+### zen-toolkit
+
+Модульный плагин WordPress с 20 переключаемыми модулями для безопасности, скорости, разметки и текстов. Добавляет хеши X-Zen-CSP для nginx, Markdown и llms.txt, аналитику с DNT/GPC, отдачу WebP и обновления из GitHub Releases с проверкой SHA-256.
+
+- [Сайт и описание](https://websanya.github.io/zen-toolkit/ru/)
+- [Репозиторий GitHub](https://github.com/websanya/zen-toolkit)
+- [llms.txt](https://websanya.github.io/zen-toolkit/llms.txt)
+
 ## ИИ-агенты и боты
 
 ### drawio-diagrams

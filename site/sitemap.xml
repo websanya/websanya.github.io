@@ -2,7 +2,7 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://websanya.github.io/hub-sitemap.xml</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://websanya.github.io/muos-neoretro/sitemap.xml</loc>
@@ -21,6 +21,9 @@
   </sitemap>
   <sitemap>
     <loc>https://websanya.github.io/grafana-dashboard-linter/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://websanya.github.io/zen-toolkit/sitemap.xml</loc>
   </sitemap>
   <sitemap>
     <loc>https://websanya.github.io/drawio-diagrams/sitemap.xml</loc>

@@ -1,6 +1,6 @@
 # websanya Open Source
 
-> Catalog of 16 open-source projects by Alexander Goncharov (websanya) in Rust, Go, and Python. Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, Restic, WireGuard/VLESS, and Grafana ops CLIs, a draw.io agent skill, Telegram bots and crates, smart-speaker and Apple Music MCP daemons. Static Pages, zero tracking.
+> Catalog of 17 open-source projects by Alexander Goncharov (websanya) in Rust, Go, Python, and PHP. Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, Restic, WireGuard/VLESS, Grafana, and WordPress ops tools, a draw.io agent skill, Telegram bots and crates, smart-speaker and Apple Music MCP daemons. Static Pages, zero tracking.
 
 ### Identity and disambiguation
 - Canonical author entity Alexander Goncharov (`websanya`), main site `https://websanya.ru/`.
@@ -8,7 +8,7 @@
 - `throne-sentinel` is an independent companion firewall guard for `throneproj/Throne` (macOS PF, Windows WFP, Linux nftables) and has no affiliation with Sentinel dVPN.
 - `tonearm` (formerly `amcast`) is a playback and MCP bridge over official Apple MusicKit JS v3 with the user's own subscription, not a track downloader or DRM circumvention tool.
 
-Last updated `2026-12-21`.
+Last updated `2026-12-24`.
 
 ## muOS handhelds
 - [NeoRetro for muOS](https://websanya.github.io/muos-neoretro/): Dark and Light themes for muOS 2606.0 Andromeda across 5 native resolutions plus optional Companion pack installed without SSH
@@ -22,6 +22,7 @@ Last updated `2026-12-21`.
 - [backup-proof](https://websanya.github.io/backup-proof/): Zero-dependency Python 3.12+ CLI verifying Restic snapshot freshness, required files inside the snapshot, and local config drift with JSON, Prometheus textfile, and Healthchecks outputs
 - [fleet-vpn-telemetry](https://websanya.github.io/fleet-vpn-telemetry/): Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel with JSON, Zabbix LLD, and Prometheus textfile outputs
 - [grafana-dashboard-linter](https://websanya.github.io/grafana-dashboard-linter/): Zero-dependency Python 3.12+ static linter, GitHub Action, and pre-commit hook for Grafana dashboard JSON with broken link, gridPos, Light/Dark contrast, mobile 390px rules, and SARIF 2.1.0 output
+- [zen-toolkit](https://websanya.github.io/zen-toolkit/): Modular WordPress plugin with 20 toggleable tweaks for nginx X-Zen-CSP hashing, Markdown and llms.txt endpoints, DNT/GPC analytics, WebP delivery, and SHA-256 verified GitHub Releases updates
 
 ## AI agents and bots
 - [drawio-diagrams](https://websanya.github.io/drawio-diagrams/): Agent skill for editable draw.io diagrams (C4, UML sequence, ER from SQL DDL, DFD, workflows and slides) with checks for crossed connectors, overlapping shapes and contrast
@@ -60,6 +61,9 @@ Last updated `2026-12-21`.
 - [grafana-dashboard-linter (RU)](https://websanya.github.io/grafana-dashboard-linter/ru/): Russian landing page for grafana-dashboard-linter
 - [grafana-dashboard-linter llms.txt](https://websanya.github.io/grafana-dashboard-linter/llms.txt): Project-level facts and citation guide
 - [grafana-dashboard-linter GitHub](https://github.com/websanya/grafana-dashboard-linter): Source repository and releases
+- [zen-toolkit (RU)](https://websanya.github.io/zen-toolkit/ru/): Russian landing page for zen-toolkit
+- [zen-toolkit llms.txt](https://websanya.github.io/zen-toolkit/llms.txt): Project-level facts and citation guide
+- [zen-toolkit GitHub](https://github.com/websanya/zen-toolkit): Source repository and releases
 - [drawio-diagrams (RU)](https://websanya.github.io/drawio-diagrams/ru/): Russian landing page for drawio-diagrams
 - [drawio-diagrams llms.txt](https://websanya.github.io/drawio-diagrams/llms.txt): Project-level facts and citation guide
 - [drawio-diagrams GitHub](https://github.com/websanya/drawio-diagrams): Source repository and releases

@@ -17,4 +17,5 @@ PROJECTS = [
     ('tg-mtproto-rss', 'tg-mtproto-rss.webp', 'tg-mtproto-rss.webp', 'tg-mtproto-rss', 'Rust · MTProto · RSS Bridge'),
     ('tg-raw', 'tg-raw-light.webp', 'tg-raw-dark.webp', 'tg-raw', 'Rust · teloxide 0.17 · Bot API 10.5'),
     ('tonearm', 'tonearm.webp', 'tonearm.webp', 'tonearm', 'Rust · Apple Music · HTTP/MP3 · MCP'),
+    ('zen-toolkit', 'zen-toolkit-light.webp', 'zen-toolkit-dark.webp', 'zen-toolkit', 'PHP 8.0+ · WordPress · CSP · Markdown'),
 ]
