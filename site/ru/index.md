@@ -120,7 +120,7 @@ Telegram-бот для асинхронных партий в D&D 5e. ИИ-ма�
 
 ### tonearm
 
-Демон Apple Music на Rust, который крутит официальный MusicKit JS v3 в безголовом Chrome через CDP. Раздает живой MP3-поток по HTTP/Icecast (/live.mp3) и управляется через REST/SSE API, встроенный сервер /mcp и быстрый голосовой вебхук /v1/voice (~100 мс).
+Демон Apple Music на Rust, который крутит официальный MusicKit JS v3 в безголовом Chrome через CDP. Раздает Icecast-совместимый /live.mp3 и нативный HTTP FLAC /live.flac (sink PCM без второго lossy-кодирования), REST/SSE API, /mcp и вебхук /v1/voice.
 
 - [Сайт и описание](https://websanya.github.io/tonearm/ru/)
 - [Репозиторий GitHub](https://github.com/websanya/tonearm)

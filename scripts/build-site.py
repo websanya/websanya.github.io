@@ -440,15 +440,15 @@ PROJECTS = [
         "sitemap": "https://websanya.github.io/tonearm/sitemap.xml",
         "desc_en": (
             "Headless Apple Music daemon in Rust that drives official MusicKit JS v3 inside headless "
-            "Chrome over CDP. Streams live MP3 over HTTP/Icecast (/live.mp3) and exposes a semantic "
-            "REST/SSE API, a built-in /mcp server, and a ~100 ms /v1/voice webhook."
+            "Chrome over CDP. Serves Icecast-compatible /live.mp3 and native HTTP FLAC /live.flac "
+            "streams (sink PCM, avoiding a second lossy encode), semantic REST/SSE, /mcp, and /v1/voice."
         ),
         "desc_ru": (
             "Демон Apple Music на Rust, который крутит официальный MusicKit JS v3 в безголовом Chrome "
-            "через CDP. Раздает живой MP3-поток по HTTP/Icecast (/live.mp3) и управляется через REST/SSE "
-            "API, встроенный сервер /mcp и быстрый голосовой вебхук /v1/voice (~100 мс)."
+            "через CDP. Раздает Icecast-совместимый /live.mp3 и нативный HTTP FLAC /live.flac "
+            "(sink PCM без второго lossy-кодирования), REST/SSE API, /mcp и вебхук /v1/voice."
         ),
-        "llms_summary": "Headless Rust Apple Music daemon with HTTP/Icecast MP3 stream, semantic REST/SSE, built-in MCP server, and fast voice webhook over Chrome CDP and MusicKit JS v3",
+        "llms_summary": "Headless Rust Apple Music daemon with /live.mp3 and /live.flac streams (sink PCM), semantic REST/SSE, built-in MCP server, and fast voice webhook over Chrome CDP and MusicKit JS v3",
     },
     {
         "slug": "tg-mtproto-rss",

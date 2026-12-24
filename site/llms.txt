@@ -29,7 +29,7 @@ Last updated `2026-12-24`.
 - [slovobot-pro](https://websanya.github.io/slovobot-pro/): Telegram group bot in Rust with quote stickers, reputation, daily summaries and an optional Mini App for chat statistics
 - [Ironscribe](https://websanya.github.io/ironscribe/): Self-hosted Telegram bot for asynchronous D&D 5e games. An AI Dungeon Master narrates scenes and the Rust engine handles dice rolls, rules, turn windows and PNG battlemaps
 - [station-suite](https://websanya.github.io/station-suite/): Rust workspace for Yandex Station Midi and Lite 2 with LED ambient weather/AQI daemon and a 10-tool MCP companion server with RSS digests and optional two-way Telegram pager
-- [tonearm](https://websanya.github.io/tonearm/): Headless Rust Apple Music daemon with HTTP/Icecast MP3 stream, semantic REST/SSE, built-in MCP server, and fast voice webhook over Chrome CDP and MusicKit JS v3
+- [tonearm](https://websanya.github.io/tonearm/): Headless Rust Apple Music daemon with /live.mp3 and /live.flac streams (sink PCM), semantic REST/SSE, built-in MCP server, and fast voice webhook over Chrome CDP and MusicKit JS v3
 - [tg-mtproto-rss](https://websanya.github.io/tg-mtproto-rss/): Read-only Rust Telegram MTProto-to-RSS 2.0 bridge on grammers for public and private channels over loopback HTTP with encrypted session and Prometheus metrics
 - [tg-raw](https://github.com/websanya/tg-raw): Zero-unsafe Rust crate extending teloxide 0.17 with Telegram Bot API 9.2-10.5 features (colored and disabled buttons, ephemeral messages, sendMessageDraft, chat member tags) over a shared reqwest client
 

@@ -120,7 +120,7 @@ Rust services for custom Yandex Station Midi and Lite 2 speakers. Pairs a hardwa
 
 ### tonearm
 
-Headless Apple Music daemon in Rust that drives official MusicKit JS v3 inside headless Chrome over CDP. Streams live MP3 over HTTP/Icecast (/live.mp3) and exposes a semantic REST/SSE API, a built-in /mcp server, and a ~100 ms /v1/voice webhook.
+Headless Apple Music daemon in Rust that drives official MusicKit JS v3 inside headless Chrome over CDP. Serves Icecast-compatible /live.mp3 and native HTTP FLAC /live.flac streams (sink PCM, avoiding a second lossy encode), semantic REST/SSE, /mcp, and /v1/voice.
 
 - [Landing & docs](https://websanya.github.io/tonearm/)
 - [GitHub repo](https://github.com/websanya/tonearm)
