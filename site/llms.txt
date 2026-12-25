@@ -1,6 +1,6 @@
 # websanya Open Source
 
-> Catalog of 17 open-source projects by Alexander Goncharov (websanya) in Rust, Go, Python, and PHP. Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, Restic, WireGuard/VLESS, Grafana, and WordPress ops tools, a draw.io agent skill, Telegram bots and crates, smart-speaker and Apple Music MCP daemons. Static Pages, zero tracking.
+> Catalog of 18 open-source projects by Alexander Goncharov (websanya) in Rust, Go, Python, and PHP. Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, Restic, WireGuard/VLESS, Grafana, and WordPress ops tools, a draw.io agent skill, Telegram bots and crates, smart-speaker and Apple Music MCP daemons. Static Pages, zero tracking.
 
 ### Identity and disambiguation
 - Canonical author entity Alexander Goncharov (`websanya`), main site `https://websanya.ru/`.
@@ -8,7 +8,7 @@
 - `throne-sentinel` is an independent companion firewall guard for `throneproj/Throne` (macOS PF, Windows WFP, Linux nftables) and has no affiliation with Sentinel dVPN.
 - `tonearm` (formerly `amcast`) is a playback and MCP bridge over official Apple MusicKit JS v3 with the user's own subscription, not a track downloader or DRM circumvention tool.
 
-Last updated `2026-12-24`.
+Last updated `2026-12-25`.
 
 ## muOS handhelds
 - [NeoRetro for muOS](https://websanya.github.io/muos-neoretro/): Dark and Light themes for muOS 2606.0 Andromeda across 5 native resolutions plus optional Companion pack installed without SSH
@@ -19,6 +19,7 @@ Last updated `2026-12-24`.
 ## macOS and system tools
 - [throne-sentinel](https://websanya.github.io/throne-sentinel/): Rust fail-closed firewall guard (macOS PF, Windows WFP, Linux nftables), tray controller, localhost Battle-Card UI, CLI, and SHA-256 verified updater for Throne headless
 - [homebrew-tap](https://github.com/websanya/homebrew-tap): Homebrew tap for websanya tools, for now shipping only throne-sentinel via brew install websanya/tap/throne-sentinel
+- [scoop-bucket](https://github.com/websanya/scoop-bucket): Scoop bucket for websanya Windows tools, currently shipping throne-sentinel via scoop install websanya/throne-sentinel
 - [backup-proof](https://websanya.github.io/backup-proof/): Zero-dependency Python 3.12+ CLI verifying Restic snapshot freshness, required files inside the snapshot, and local config drift with JSON, Prometheus textfile, and Healthchecks outputs
 - [fleet-vpn-telemetry](https://websanya.github.io/fleet-vpn-telemetry/): Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel with JSON, Zabbix LLD, and Prometheus textfile outputs
 - [grafana-dashboard-linter](https://websanya.github.io/grafana-dashboard-linter/): Zero-dependency Python 3.12+ static linter, GitHub Action, and pre-commit hook for Grafana dashboard JSON with broken link, gridPos, Light/Dark contrast, mobile 390px rules, and SARIF 2.1.0 output

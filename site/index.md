@@ -52,6 +52,12 @@ My Homebrew tap for macOS CLI and menu-bar tools. Currently distributes throne-s
 
 - [GitHub repo](https://github.com/websanya/homebrew-tap)
 
+### scoop-bucket
+
+My Scoop bucket for Windows CLI and tray tools. Currently distributes throne-sentinel (scoop install websanya/throne-sentinel).
+
+- [GitHub repo](https://github.com/websanya/scoop-bucket)
+
 ### backup-proof
 
 Python 3.12+ CLI with no external dependencies. Checks Restic snapshot age, verifies required files inside the latest backup, and catches local config drift. Writes JSON, Prometheus textfile metrics, and no-redirect Healthchecks pings.

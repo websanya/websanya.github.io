@@ -24,7 +24,7 @@ SITE_DIR = REPO_ROOT / "site"
 
 ORIGIN = "https://websanya.github.io/"
 RU_URL = "https://websanya.github.io/ru/"
-LASTMOD = "2026-12-24"
+LASTMOD = "2026-12-25"
 
 PERSON_ID = "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
 EXTERNAL_PROFILES = [
@@ -47,7 +47,7 @@ CSP_POLICY = (
 )
 
 LLMS_QUOTE = (
-    "Catalog of 17 open-source projects by Alexander Goncharov (websanya) in Rust, Go, Python, and PHP. "
+    "Catalog of 18 open-source projects by Alexander Goncharov (websanya) in Rust, Go, Python, and PHP. "
     "Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, "
     "Restic, WireGuard/VLESS, Grafana, and WordPress ops tools, a draw.io agent skill, Telegram bots and crates, "
     "smart-speaker and Apple Music MCP daemons. Static Pages, zero tracking."
@@ -225,9 +225,32 @@ PROJECTS = [
         "llms_summary": "Homebrew tap for websanya tools, for now shipping only throne-sentinel via brew install websanya/tap/throne-sentinel",
     },
     {
+        "slug": "scoop-bucket",
+        "icon": "package",
+        "span": 4,
+        "group": "macos-system",
+        "name_en": "scoop-bucket",
+        "name_ru": "scoop-bucket",
+        "tags": ["JSON", "Scoop", "Windows", "MIT"],
+        "url_en": "https://github.com/websanya/scoop-bucket",
+        "url_ru": "https://github.com/websanya/scoop-bucket",
+        "repo": "https://github.com/websanya/scoop-bucket",
+        "llms_txt": "",
+        "sitemap": "",
+        "desc_en": (
+            "My Scoop bucket for Windows CLI and tray tools. Currently distributes throne-sentinel "
+            "(scoop install websanya/throne-sentinel)."
+        ),
+        "desc_ru": (
+            "Мой Scoop-bucket для утилит под Windows. Сейчас через него ставится throne-sentinel "
+            "(scoop install websanya/throne-sentinel)."
+        ),
+        "llms_summary": "Scoop bucket for websanya Windows tools, currently shipping throne-sentinel via scoop install websanya/throne-sentinel",
+    },
+    {
         "slug": "backup-proof",
         "icon": "hard-drives",
-        "span": 6,
+        "span": 4,
         "group": "macos-system",
         "name_en": "backup-proof",
         "name_ru": "backup-proof",
@@ -252,7 +275,7 @@ PROJECTS = [
     {
         "slug": "fleet-vpn-telemetry",
         "icon": "pulse",
-        "span": 6,
+        "span": 4,
         "group": "macos-system",
         "name_en": "fleet-vpn-telemetry",
         "name_ru": "fleet-vpn-telemetry",
@@ -514,7 +537,7 @@ COPY = {
             "firewalls, VPN and Restic ops, Telegram bots, and MCP agents."
         ),
         "og_alt": (
-            "websanya Open Source hub with 17 projects across muOS handhelds, cross-platform Rust and "
+            "websanya Open Source hub with 18 projects across muOS handhelds, cross-platform Rust and "
             "Python system tools, Telegram bots, and MCP servers"
         ),
         "skip": "Skip to main content",
@@ -560,7 +583,7 @@ COPY = {
             "macOS/Windows/Linux, мониторинга VPN и Restic, ботов Telegram и MCP-агентов."
         ),
         "og_alt": (
-            "Каталог 17 открытых проектов websanya для консолей muOS, системных утилит "
+            "Каталог 18 открытых проектов websanya для консолей muOS, системных утилит "
             "macOS/Windows/Linux, ботов Telegram и MCP-агентов"
         ),
         "skip": "Перейти к основному содержимому",

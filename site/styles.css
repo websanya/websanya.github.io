@@ -135,6 +135,7 @@ svg { display: block; flex: none; }
 .slab-muos-device-lab { --slab: #7b61ff; }
 .slab-throne-sentinel { --slab: #e5383b; }
 .slab-homebrew-tap { --slab: #f5c542; }
+.slab-scoop-bucket { --slab: #60a5fa; }
 .slab-drawio-diagrams { --slab: #ff6a13; }
 .slab-slovobot-pro { --slab: #229ed9; }
 .slab-ironscribe { --slab: #e8dcc4; --ink: #2a1d12; }

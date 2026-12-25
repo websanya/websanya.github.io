@@ -7,6 +7,7 @@ PROJECTS = [
     ('muos-device-lab', 'muos-device-lab-light.webp', 'muos-device-lab.webp', 'muos-device-lab', 'Python · SSH · evemu-event'),
     ('throne-sentinel', 'throne-sentinel-light.webp', 'throne-sentinel.webp', 'throne-sentinel', 'Rust · PF / WFP / nftables'),
     ('homebrew-tap', 'homebrew-tap.webp', 'homebrew-tap-dark.webp', 'homebrew-tap', 'Ruby · Homebrew Tap'),
+    ('scoop-bucket', 'scoop-bucket-light.webp', 'scoop-bucket-dark.webp', 'scoop-bucket', 'JSON · Scoop Bucket'),
     ('backup-proof', 'backup-proof-light.webp', 'backup-proof-dark.webp', 'backup-proof', 'Python 3.12+ · Restic · Prometheus'),
     ('fleet-vpn-telemetry', 'fleet-vpn-telemetry-light.webp', 'fleet-vpn-telemetry-dark.webp', 'fleet-vpn-telemetry', 'Python 3.12+ · WG · AWG · VLESS · TrustTunnel'),
     ('grafana-dashboard-linter', 'grafana-dashboard-linter-light.webp', 'grafana-dashboard-linter-dark.webp', 'grafana-dashboard-linter', 'Python 3.12+ · GitHub Action · SARIF'),

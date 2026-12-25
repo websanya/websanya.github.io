@@ -52,6 +52,12 @@
 
 - [Репозиторий GitHub](https://github.com/websanya/homebrew-tap)
 
+### scoop-bucket
+
+Мой Scoop-bucket для утилит под Windows. Сейчас через него ставится throne-sentinel (scoop install websanya/throne-sentinel).
+
+- [Репозиторий GitHub](https://github.com/websanya/scoop-bucket)
+
 ### backup-proof
 
 CLI-утилита на Python 3.12+ без внешних зависимостей. Проверяет свежесть снимков Restic, ищет обязательные файлы внутри последнего бэкапа и ловит расхождения локальных конфигов. Пишет JSON, метрики Prometheus textfile и пинги Healthchecks без редиректов.
