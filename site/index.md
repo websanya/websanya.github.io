@@ -18,7 +18,7 @@ Dark and Light theme pair for muOS (MustardOS) 2606.0 Andromeda. Ships separate 
 
 ### muos-observer
 
-Self-hosted playtime and battery tracker for muOS Andromeda handhelds, written in Go with SQLite. Renders 1080x1350 summary cards, syncs RetroAchievements, measures overnight sleep drain, and exports metrics to Prometheus, Grafana, Zabbix, and Loki without microSD writes.
+Self-hosted playtime and battery tracker for muOS Andromeda handhelds, written in Go with SQLite. Adds Battery Lab sleep analysis, 1080x1350 summary cards, RetroAchievements sync, Home Assistant MQTT auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports without microSD writes.
 
 - [Landing & docs](https://websanya.github.io/muos-observer/)
 - [GitHub repo](https://github.com/websanya/muos-observer)

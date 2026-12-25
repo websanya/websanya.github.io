@@ -18,7 +18,7 @@
 
 ### muos-observer
 
-Серверный трекер игрового времени и батареи для консолей на muOS Andromeda (Go и SQLite). Собирает карточки 1080x1350, синхронизирует RetroAchievements, замеряет ночной разряд во сне и отдает метрики в Prometheus, Grafana, Zabbix и Loki без записи на microSD.
+Серверный трекер игрового времени и батареи для консолей на muOS Andromeda (Go и SQLite). Добавляет анализ сна Battery Lab, карточки 1080x1350, RetroAchievements, автообнаружение Home Assistant MQTT и метрики в Prometheus, Grafana, Zabbix и Loki без записи на microSD.
 
 - [Сайт и описание](https://websanya.github.io/muos-observer/ru/)
 - [Репозиторий GitHub](https://github.com/websanya/muos-observer)

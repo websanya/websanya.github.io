@@ -12,7 +12,7 @@ Last updated `2026-12-25`.
 
 ## muOS handhelds
 - [NeoRetro for muOS](https://websanya.github.io/muos-neoretro/): Dark and Light themes for muOS 2606.0 Andromeda across 5 native resolutions plus optional Companion pack installed without SSH
-- [muos-observer](https://websanya.github.io/muos-observer/): Self-hosted Go playtime tracker for muOS Andromeda, 1080x1350 summary cards, RetroAchievements sync, and overnight sleep battery drain, with exports to Prometheus, Grafana, Zabbix, and Loki
+- [muos-observer](https://websanya.github.io/muos-observer/): Self-hosted Go playtime tracker for muOS Andromeda with Battery Lab sleep analysis, 1080x1350 summary cards, RetroAchievements sync, Home Assistant MQTT auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports
 - [muos-theme-lint](https://github.com/websanya/muos-theme-lint): Static muOS theme validator and PlutoSVG glyph compatibility linter as a Python CLI and GitHub Action, no runtime dependencies
 - [muos-device-lab](https://github.com/websanya/muos-device-lab): Dependency-free Python 3.12+ remote E2E QA harness for muOS handhelds over SSH via evemu-event and screen.sh, verified on Anbernic RG40XX H
 

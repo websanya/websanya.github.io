@@ -118,15 +118,16 @@ PROJECTS = [
         "sitemap": "https://websanya.github.io/muos-observer/sitemap.xml",
         "desc_en": (
             "Self-hosted playtime and battery tracker for muOS Andromeda handhelds, written in Go with "
-            "SQLite. Renders 1080x1350 summary cards, syncs RetroAchievements, measures overnight sleep "
-            "drain, and exports metrics to Prometheus, Grafana, Zabbix, and Loki without microSD writes."
+            "SQLite. Adds Battery Lab sleep analysis, 1080x1350 summary cards, RetroAchievements sync, "
+            "Home Assistant MQTT auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports "
+            "without microSD writes."
         ),
         "desc_ru": (
             "Серверный трекер игрового времени и батареи для консолей на muOS Andromeda (Go и SQLite). "
-            "Собирает карточки 1080x1350, синхронизирует RetroAchievements, замеряет ночной разряд во сне "
-            "и отдает метрики в Prometheus, Grafana, Zabbix и Loki без записи на microSD."
+            "Добавляет анализ сна Battery Lab, карточки 1080x1350, RetroAchievements, автообнаружение "
+            "Home Assistant MQTT и метрики в Prometheus, Grafana, Zabbix и Loki без записи на microSD."
         ),
-        "llms_summary": "Self-hosted Go playtime tracker for muOS Andromeda, 1080x1350 summary cards, RetroAchievements sync, and overnight sleep battery drain, with exports to Prometheus, Grafana, Zabbix, and Loki",
+        "llms_summary": "Self-hosted Go playtime tracker for muOS Andromeda with Battery Lab sleep analysis, 1080x1350 summary cards, RetroAchievements sync, Home Assistant MQTT auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports",
     },
     {
         "slug": "muos-theme-lint",
