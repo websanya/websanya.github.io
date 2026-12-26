@@ -102,7 +102,7 @@ An agent skill for creating editable draw.io diagrams. It checks for crossed con
 
 ### slovobot-pro
 
-A Telegram group bot that turns messages into quote stickers, tracks reputation and sums up the day. The bot operator can enable a Mini App with chat statistics.
+A Telegram group bot that makes quote stickers, tracks reputation, runs daily games, posts evening digests and awards 20 chat achievements. Its optional Mini App has stats, a quote quiz, an achievement showcase and admin settings.
 
 - [Landing & docs](https://websanya.github.io/slovobot-pro/)
 - [GitHub repo](https://github.com/websanya/slovobot-pro)

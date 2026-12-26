@@ -24,7 +24,7 @@ SITE_DIR = REPO_ROOT / "site"
 
 ORIGIN = "https://websanya.github.io/"
 RU_URL = "https://websanya.github.io/ru/"
-LASTMOD = "2026-12-25"
+LASTMOD = "2026-12-26"
 
 PERSON_ID = "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
 EXTERNAL_PROFILES = [
@@ -389,14 +389,16 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/slovobot-pro/llms.txt",
         "sitemap": "https://websanya.github.io/slovobot-pro/sitemap.xml",
         "desc_en": (
-            "A Telegram group bot that turns messages into quote stickers, tracks reputation and "
-            "sums up the day. The bot operator can enable a Mini App with chat statistics."
+            "A Telegram group bot that makes quote stickers, tracks reputation, runs daily games, "
+            "posts evening digests and awards 20 chat achievements. Its optional Mini App has stats, "
+            "a quote quiz, an achievement showcase and admin settings."
         ),
         "desc_ru": (
-            "Telegram-бот для групповых чатов. Делает из сообщений стикеры с цитатами, ведет рейтинг "
-            "участников и присылает сводку дня. Владелец бота может включить Mini App со статистикой чата."
+            "Telegram-бот для групповых чатов делает стикеры с цитатами, ведет репутацию, устраивает "
+            "игры дня, присылает вечерние сводки и выдает 20 достижений. В Mini App, который включает "
+            "владелец бота, есть статистика, квиз по цитатам, витрина достижений и настройки администратора."
         ),
-        "llms_summary": "Telegram group bot in Rust with quote stickers, reputation, daily summaries and an optional Mini App for chat statistics",
+        "llms_summary": "Telegram group bot in Rust with quote stickers, reputation, daily games, evening digests, 20 chat achievements and an optional Mini App with stats, a quote quiz, an achievement showcase and admin settings",
     },
     {
         "slug": "ironscribe",
