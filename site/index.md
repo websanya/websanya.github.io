@@ -90,6 +90,12 @@ Modular WordPress plugin with 20 toggleable tweaks across security, speed, marku
 - [GitHub repo](https://github.com/websanya/zen-toolkit)
 - [llms.txt](https://websanya.github.io/zen-toolkit/llms.txt)
 
+### PR Horizon
+
+Self-hosted GitHub pull request dashboard in Rust, Nuxt 4, and SQLite. Separates Maintainer and My PRs queues, draws stacked PR dependency graphs, tracks merge latency, and reads PR Artifacts metadata without storing bodies.
+
+- [GitHub repo](https://github.com/websanya/pr-horizon)
+
 ## AI agents and bots
 
 ### drawio-diagrams

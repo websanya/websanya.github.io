@@ -90,6 +90,12 @@ CLI-утилита на Python 3.12+ без внешних зависимост�
 - [Репозиторий GitHub](https://github.com/websanya/zen-toolkit)
 - [llms.txt](https://websanya.github.io/zen-toolkit/llms.txt)
 
+### PR Horizon
+
+Self-hosted дашборд pull request для GitHub на Rust, Nuxt 4 и SQLite. Разделяет очереди Maintainer и My PRs, строит граф зависимостей стеков PR, считает время до мержа и читает только метаданные PR Artifacts без тел.
+
+- [Репозиторий GitHub](https://github.com/websanya/pr-horizon)
+
 ## ИИ-агенты и боты
 
 ### drawio-diagrams

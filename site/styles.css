@@ -147,6 +147,7 @@ svg { display: block; flex: none; }
 .slab-tonearm { --slab: #fa586a; }
 .slab-tg-raw { --slab: #5ce1e6; }
 .slab-zen-toolkit { --slab: #58d6c9; }
+.slab-pr-horizon { --slab: #7dd3fc; }
 
 /* Slab: icon and links on top, text, then the screenshot sliding out of the bottom-right corner. */
 .slab {

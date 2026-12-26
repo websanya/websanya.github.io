@@ -24,7 +24,7 @@ SITE_DIR = REPO_ROOT / "site"
 
 ORIGIN = "https://websanya.github.io/"
 RU_URL = "https://websanya.github.io/ru/"
-LASTMOD = "2026-12-26"
+LASTMOD = "2026-12-27"
 
 PERSON_ID = "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
 EXTERNAL_PROFILES = [
@@ -47,10 +47,10 @@ CSP_POLICY = (
 )
 
 LLMS_QUOTE = (
-    "Catalog of 18 open-source projects by Alexander Goncharov (websanya) in Rust, Go, Python, and PHP. "
-    "Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, "
-    "Restic, WireGuard/VLESS, Grafana, and WordPress ops tools, a draw.io agent skill, Telegram bots and crates, "
-    "smart-speaker and Apple Music MCP daemons. Static Pages, zero tracking."
+    "Catalog of 19 open-source projects by Alexander Goncharov (websanya) in Rust, Go, Python, and PHP. "
+    "Covers muOS handheld themes and QA tools, a cross-platform firewall guard, a self-hosted GitHub PR dashboard, "
+    "Restic, VPN, Grafana, and WordPress ops tools, a draw.io skill, Telegram bots, and MCP daemons. "
+    "Static Pages, zero tracking."
 )
 
 GROUPS = [
@@ -301,7 +301,7 @@ PROJECTS = [
     {
         "slug": "grafana-dashboard-linter",
         "icon": "gauge",
-        "span": 6,
+        "span": 4,
         "group": "macos-system",
         "name_en": "grafana-dashboard-linter",
         "name_ru": "grafana-dashboard-linter",
@@ -326,7 +326,7 @@ PROJECTS = [
     {
         "slug": "zen-toolkit",
         "icon": "sliders-horizontal",
-        "span": 6,
+        "span": 4,
         "group": "macos-system",
         "name_en": "zen-toolkit",
         "name_ru": "zen-toolkit",
@@ -348,6 +348,32 @@ PROJECTS = [
             "отдачу WebP и обновления из GitHub Releases с проверкой SHA-256."
         ),
         "llms_summary": "Modular WordPress plugin with 20 toggleable tweaks for nginx X-Zen-CSP hashing, Markdown and llms.txt endpoints, DNT/GPC analytics, WebP delivery, and SHA-256 verified GitHub Releases updates",
+    },
+    {
+        "slug": "pr-horizon",
+        "icon": "git-pull-request",
+        "span": 4,
+        "group": "macos-system",
+        "name_en": "PR Horizon",
+        "name_ru": "PR Horizon",
+        "tags": ["Rust / Axum", "Nuxt 4 PWA", "SQLite", "MIT"],
+        "tags_ru": ["Rust / Axum", "Nuxt 4 PWA", "SQLite", "MIT"],
+        "url_en": "https://github.com/websanya/pr-horizon",
+        "url_ru": "https://github.com/websanya/pr-horizon",
+        "repo": "https://github.com/websanya/pr-horizon",
+        "llms_txt": "",
+        "sitemap": "",
+        "desc_en": (
+            "Self-hosted GitHub pull request dashboard in Rust, Nuxt 4, and SQLite. Separates "
+            "Maintainer and My PRs queues, draws stacked PR dependency graphs, tracks merge latency, "
+            "and reads PR Artifacts metadata without storing bodies."
+        ),
+        "desc_ru": (
+            "Self-hosted дашборд pull request для GitHub на Rust, Nuxt 4 и SQLite. Разделяет очереди "
+            "Maintainer и My PRs, строит граф зависимостей стеков PR, считает время до мержа и читает "
+            "только метаданные PR Artifacts без тел."
+        ),
+        "llms_summary": "Self-hosted GitHub pull request dashboard in Rust, Nuxt 4, and SQLite with Maintainer and My PRs queues, stacked PR dependency graphs, merge latency stats, and metadata-only PR Artifacts",
     },
     {
         "slug": "drawio-diagrams",
@@ -540,7 +566,7 @@ COPY = {
             "firewalls, VPN and Restic ops, Telegram bots, and MCP agents."
         ),
         "og_alt": (
-            "websanya Open Source hub with 18 projects across muOS handhelds, cross-platform Rust and "
+            "websanya Open Source hub with 19 projects across muOS handhelds, cross-platform Rust and "
             "Python system tools, Telegram bots, and MCP servers"
         ),
         "skip": "Skip to main content",
@@ -586,7 +612,7 @@ COPY = {
             "macOS/Windows/Linux, мониторинга VPN и Restic, ботов Telegram и MCP-агентов."
         ),
         "og_alt": (
-            "Каталог 18 открытых проектов websanya для консолей muOS, системных утилит "
+            "Каталог 19 открытых проектов websanya для консолей muOS, системных утилит "
             "macOS/Windows/Linux, ботов Telegram и MCP-агентов"
         ),
         "skip": "Перейти к основному содержимому",

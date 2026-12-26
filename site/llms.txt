@@ -1,6 +1,6 @@
 # websanya Open Source
 
-> Catalog of 18 open-source projects by Alexander Goncharov (websanya) in Rust, Go, Python, and PHP. Covers muOS handheld themes, telemetry, and QA tools, a cross-platform fail-closed firewall guard, Restic, WireGuard/VLESS, Grafana, and WordPress ops tools, a draw.io agent skill, Telegram bots and crates, smart-speaker and Apple Music MCP daemons. Static Pages, zero tracking.
+> Catalog of 19 open-source projects by Alexander Goncharov (websanya) in Rust, Go, Python, and PHP. Covers muOS handheld themes and QA tools, a cross-platform firewall guard, a self-hosted GitHub PR dashboard, Restic, VPN, Grafana, and WordPress ops tools, a draw.io skill, Telegram bots, and MCP daemons. Static Pages, zero tracking.
 
 ### Identity and disambiguation
 - Canonical author entity Alexander Goncharov (`websanya`), main site `https://websanya.ru/`.
@@ -8,7 +8,7 @@
 - `throne-sentinel` is an independent companion firewall guard for `throneproj/Throne` (macOS PF, Windows WFP, Linux nftables) and has no affiliation with Sentinel dVPN.
 - `tonearm` (formerly `amcast`) is a playback and MCP bridge over official Apple MusicKit JS v3 with the user's own subscription, not a track downloader or DRM circumvention tool.
 
-Last updated `2026-12-26`.
+Last updated `2026-12-27`.
 
 ## muOS handhelds
 - [NeoRetro for muOS](https://websanya.github.io/muos-neoretro/): Dark and Light themes for muOS 2606.0 Andromeda across 5 native resolutions plus optional Companion pack installed without SSH
@@ -24,6 +24,7 @@ Last updated `2026-12-26`.
 - [fleet-vpn-telemetry](https://websanya.github.io/fleet-vpn-telemetry/): Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel with JSON, Zabbix LLD, and Prometheus textfile outputs
 - [grafana-dashboard-linter](https://websanya.github.io/grafana-dashboard-linter/): Zero-dependency Python 3.12+ static linter, GitHub Action, and pre-commit hook for Grafana dashboard JSON with broken link, gridPos, Light/Dark contrast, mobile 390px rules, and SARIF 2.1.0 output
 - [zen-toolkit](https://websanya.github.io/zen-toolkit/): Modular WordPress plugin with 20 toggleable tweaks for nginx X-Zen-CSP hashing, Markdown and llms.txt endpoints, DNT/GPC analytics, WebP delivery, and SHA-256 verified GitHub Releases updates
+- [PR Horizon](https://github.com/websanya/pr-horizon): Self-hosted GitHub pull request dashboard in Rust, Nuxt 4, and SQLite with Maintainer and My PRs queues, stacked PR dependency graphs, merge latency stats, and metadata-only PR Artifacts
 
 ## AI agents and bots
 - [drawio-diagrams](https://websanya.github.io/drawio-diagrams/): Agent skill for editable draw.io diagrams (C4, UML sequence, ER from SQL DDL, DFD, workflows and slides) with checks for crossed connectors, overlapping shapes and contrast
