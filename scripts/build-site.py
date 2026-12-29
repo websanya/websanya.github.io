@@ -23,8 +23,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = REPO_ROOT / "site"
 
 ORIGIN = "https://websanya.github.io/"
+SUPPORT_URL = "https://boosty.to/websanya"
 RU_URL = "https://websanya.github.io/ru/"
-LASTMOD = "2026-12-27"
+LASTMOD = "2026-12-29"
 
 PERSON_ID = "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
 EXTERNAL_PROFILES = [
@@ -583,6 +584,8 @@ COPY = {
             "Each project links to its source code and setup instructions."
         ),
         "cta_site": "websanya.ru",
+        "support": "Support me on Boosty",
+        "support_note": "Your support helps me test on real hardware and pay for the APIs my bots use.",
         "group_nav_label": "Primary navigation",
         "aria_language": "Language",
         "aria_theme": "Theme",
@@ -628,6 +631,8 @@ COPY = {
             "У каждого проекта есть ссылка на исходный код и инструкция по запуску."
         ),
         "cta_site": "websanya.ru",
+        "support": "Поддержать на Boosty",
+        "support_note": "С вашей помощью я покупаю устройства для тестов и оплачиваю API для ботов.",
         "group_nav_label": "Основная навигация",
         "aria_language": "Язык",
         "aria_theme": "Тема",
@@ -950,7 +955,9 @@ def build_html(lang: str) -> str:
       <h1 id="hero-title" class="hero-sentence">{h1_html}</h1>
       <div class="hero-actions">
         <a class="btn btn-big" href="https://websanya.ru/">{icon("globe")}<span>{e(c["cta_site"])}</span>{icon("arrow-up-right")}</a>
+        <a class="btn btn-big btn-support" href="{SUPPORT_URL}" aria-describedby="support-note"><span>{e(c["support"])}</span>{icon("arrow-up-right")}</a>
       </div>
+      <p class="support-note" id="support-note">{e(nbsp_ru(c["support_note"]) if is_ru else c["support_note"])}</p>
     </section>
 
 {groups_html}
@@ -1184,6 +1191,7 @@ def build_markdown_mirror(lang: str) -> str:
         f"- [{canonical_label}]({page_url})",
         f"- [{llms_label}]({ORIGIN}llms.txt)",
         author_line,
+        f"- [{c['support']}]({SUPPORT_URL}). {plain_ascii_spaces(c['support_note'])}",
         "",
     ]
 

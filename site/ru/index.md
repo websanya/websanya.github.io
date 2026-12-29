@@ -5,6 +5,7 @@
 - [Каноническая страница](https://websanya.github.io/ru/)
 - [Корневой llms.txt](https://websanya.github.io/llms.txt)
 - Автор Александр Гончаров (`websanya`), сайт [websanya.ru](https://websanya.ru/)
+- [Поддержать на Boosty](https://boosty.to/websanya). С вашей помощью я покупаю устройства для тестов и оплачиваю API для ботов.
 
 ## Консоли на muOS
 
