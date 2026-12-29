@@ -111,6 +111,9 @@ svg { display: block; flex: none; }
 .chip-github .chip-icon { transform: scale(0.74); }
 .hero-lead { margin: 32px 0 0; max-width: 38ch; font-size: 22px; line-height: 1.45; text-wrap: pretty; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.btn-support { color: var(--text); background: var(--neutral); }
+.btn-support:hover { background: var(--neutral-hover); }
+.support-note { margin: 14px 0 0; color: var(--muted); font-size: 17px; }
 
 /* Groups */
 .group { scroll-margin-top: 24px; }

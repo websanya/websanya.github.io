@@ -5,6 +5,7 @@
 - [Canonical page](https://websanya.github.io/)
 - [Root llms.txt](https://websanya.github.io/llms.txt)
 - Author Alexander Goncharov (`websanya`), site [websanya.ru](https://websanya.ru/)
+- [Support me on Boosty](https://boosty.to/websanya). Your support helps me test on real hardware and pay for the APIs my bots use.
 
 ## muOS handhelds
 
