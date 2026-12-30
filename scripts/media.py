@@ -15,6 +15,7 @@ PROJECTS = [
     ('slovobot-pro', 'slovobot-pro-light.webp', 'slovobot-pro.webp', 'slovobot-pro', 'Rust · PostgreSQL · Telegram'),
     ('ironscribe', 'ironscribe.webp', 'ironscribe.webp', 'Ironscribe', 'Rust · D&D 5e · Telegram'),
     ('station-suite', 'station-suite.webp', 'station-suite.webp', 'station-suite', 'Rust · Smart Speaker · MCP · LED'),
+    ('station-panel', 'station-panel-light.webp', 'station-panel-dark.webp', 'station-panel', 'Vue 3 · Legato UI · Smart Speaker · CSP'),
     ('tg-mtproto-rss', 'tg-mtproto-rss.webp', 'tg-mtproto-rss.webp', 'tg-mtproto-rss', 'Rust · MTProto · RSS Bridge'),
     ('tg-raw', 'tg-raw-light.webp', 'tg-raw-dark.webp', 'tg-raw', 'Rust · teloxide 0.17 · Bot API 10.5'),
     ('tonearm', 'tonearm.webp', 'tonearm.webp', 'tonearm', 'Rust · Apple Music · HTTP/MP3 · MCP'),

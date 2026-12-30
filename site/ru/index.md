@@ -125,11 +125,19 @@ Telegram-бот для асинхронных партий в D&D 5e. ИИ-ма�
 
 ### station-suite
 
-Набор Rust-сервисов для кастомных Яндекс Станций Миди и Лайт 2. Включает демон LED-экрана и телеметрии с циклом погоды и европейского индекса AQI, а также MCP-сервер на 10 инструментов для RSS-дайджестов, прогнозов Open-Meteo и двустороннего Telegram-пейджера.
+Набор Rust-сервисов для кастомных Яндекс Станций Миди и Лайт 2. Включает демон LED-экрана и телеметрии с циклом погоды и европейского индекса AQI, а также MCP-сервер на 12 инструментов для RSS-дайджестов, прогнозов Open-Meteo и двустороннего Telegram-пейджера.
 
 - [Сайт и описание](https://websanya.github.io/station-suite/ru/)
 - [Репозиторий GitHub](https://github.com/websanya/station-suite)
 - [llms.txt](https://websanya.github.io/station-suite/llms.txt)
+
+### station-panel
+
+Веб-панель на Vue 3 и Legato UI для рутованных Яндекс Станций с темами Ceramic и Dusk. Включает очередь сообщений для каждой колонки, маршрутизацию голоса, защищенное RGB-кольцо и часы (проверены на Миди и Лайт 2), журналы, проверку музыки, каталог из 15 моделей и строгий CSP.
+
+- [Сайт и описание](https://websanya.github.io/station-panel/ru/)
+- [Репозиторий GitHub](https://github.com/websanya/station-panel)
+- [llms.txt](https://websanya.github.io/station-panel/llms.txt)
 
 ### tonearm
 
