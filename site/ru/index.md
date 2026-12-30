@@ -11,7 +11,7 @@
 
 ### NeoRetro для muOS
 
-Пара темной и светлой тем для muOS (MustardOS) 2606.0 Andromeda. Отдельная нативная верстка под пять разрешений экрана (от 640x480 до 1280x720), горизонтальная карусель Explore, непрозрачные игровые HUD-оверлеи и пакет Companion, который ставится без SSH.
+Пара темной и светлой тем для muOS (MustardOS) 2601 Jacaranda, 2606 Andromeda и 2612 Supernova. Отдельная нативная верстка под пять разрешений экрана (от 640x480 до 1280x720), горизонтальная карусель Explore, палитры заставок Theme Lab на 2612 и архивы Companion под конкретную прошивку, которые ставятся без SSH. Непрозрачные игровые HUD-оверлеи есть для 2601 и 2606 (на 2612 их убрали).
 
 - [Сайт и описание](https://websanya.github.io/muos-neoretro/ru/)
 - [Репозиторий GitHub](https://github.com/websanya/muos-neoretro)
@@ -19,7 +19,7 @@
 
 ### muos-observer
 
-Серверный трекер игрового времени и батареи для консолей на muOS Andromeda (Go и SQLite). Добавляет анализ сна Battery Lab, карточки 1080x1350, RetroAchievements, автообнаружение Home Assistant MQTT и метрики в Prometheus, Grafana, Zabbix и Loki без записи на microSD.
+Серверный трекер игрового времени и батареи для консолей на muOS 2606 Andromeda и 2612 Supernova (Go и SQLite). Добавляет анализ сна Battery Lab по wake.trace (сон ядра S3), карточки 1080x1350, RetroAchievements, автообнаружение Home Assistant MQTT и метрики в Prometheus, Grafana, Zabbix и Loki без записи телеметрии на microSD.
 
 - [Сайт и описание](https://websanya.github.io/muos-observer/ru/)
 - [Репозиторий GitHub](https://github.com/websanya/muos-observer)
@@ -27,13 +27,13 @@
 
 ### muos-theme-lint
 
-Проверяет конфиги тем muOS и совместимость SVG-иконок с рендерером глифов PlutoSVG. Работает как Python CLI и GitHub Action без зависимостей в рантайме.
+Проверяет конфиги тем muOS 2606 и 2612 Supernova на порядок загрузки INI/JSON-схем, файлы заставок Theme Lab и совместимость глифов PlutoSVG. Работает как Python CLI и GitHub Action без зависимостей.
 
 - [Репозиторий GitHub](https://github.com/websanya/muos-theme-lint)
 
 ### muos-device-lab
 
-Стенд на Python 3.12+ без сторонних пакетов для удаленных E2E-тестов консолей muOS по SSH. Отправляет нажатия через evemu-event и снимает экран через screen.sh (проверен на Anbernic RG40XX H).
+Стенд на Python 3.12+ без сторонних пакетов для удаленных E2E-тестов консолей muOS по SSH. Отправляет нажатия через evemu-event и снимает экран через screen.sh (проверен на Anbernic RG40XX H под muOS 2606 и 2612; громкость audiocodec и read-only снимки USB-контроллеров проверены на 2612).
 
 - [Репозиторий GitHub](https://github.com/websanya/muos-device-lab)
 

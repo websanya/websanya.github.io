@@ -11,10 +11,10 @@
 Last updated `2026-12-30`.
 
 ## muOS handhelds
-- [NeoRetro for muOS](https://websanya.github.io/muos-neoretro/): Dark and Light themes for muOS 2606.0 Andromeda across 5 native resolutions plus optional Companion pack installed without SSH
-- [muos-observer](https://websanya.github.io/muos-observer/): Self-hosted Go playtime tracker for muOS Andromeda with Battery Lab sleep analysis, 1080x1350 summary cards, RetroAchievements sync, Home Assistant MQTT auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports
-- [muos-theme-lint](https://github.com/websanya/muos-theme-lint): Static muOS theme validator and PlutoSVG glyph compatibility linter as a Python CLI and GitHub Action, no runtime dependencies
-- [muos-device-lab](https://github.com/websanya/muos-device-lab): Dependency-free Python 3.12+ remote E2E QA harness for muOS handhelds over SSH via evemu-event and screen.sh, verified on Anbernic RG40XX H
+- [NeoRetro for muOS](https://websanya.github.io/muos-neoretro/): Dark and Light themes for muOS 2601 Jacaranda, 2606 Andromeda, and 2612 Supernova with 5 native resolutions, Explore carousel, Theme Lab splash palettes, and firmware-specific Companion archives installed without SSH
+- [muos-observer](https://websanya.github.io/muos-observer/): Self-hosted Go playtime tracker for muOS 2606 Andromeda and 2612 Supernova with Battery Lab wake.trace kernel S3 sleep analysis, 1080x1350 summary cards, RetroAchievements sync, Home Assistant MQTT auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports with no telemetry writes to microSD
+- [muos-theme-lint](https://github.com/websanya/muos-theme-lint): Static validator for muOS 2606 and 2612 Supernova theme configs checking INI/JSON scheme load order, Theme Lab splash files, and PlutoSVG glyph compatibility as a zero-dependency Python CLI and GitHub Action
+- [muos-device-lab](https://github.com/websanya/muos-device-lab): Dependency-free Python 3.12+ remote E2E QA harness for muOS handhelds over SSH via evemu-event, screen.sh, audiocodec volume reads, and read-only USB controller snapshots, verified on Anbernic RG40XX H across muOS 2606 and 2612
 
 ## macOS and system tools
 - [throne-sentinel](https://websanya.github.io/throne-sentinel/): Rust fail-closed firewall guard (macOS PF, Windows WFP, Linux nftables), tray controller, localhost Battle-Card UI, CLI, and SHA-256 verified updater for Throne headless
