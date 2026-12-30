@@ -25,7 +25,7 @@ SITE_DIR = REPO_ROOT / "site"
 ORIGIN = "https://websanya.github.io/"
 SUPPORT_URL = "https://boosty.to/websanya"
 RU_URL = "https://websanya.github.io/ru/"
-LASTMOD = "2026-12-29"
+LASTMOD = "2026-12-30"
 
 PERSON_ID = "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
 EXTERNAL_PROFILES = [
@@ -365,16 +365,20 @@ PROJECTS = [
         "llms_txt": "",
         "sitemap": "",
         "desc_en": (
-            "Self-hosted GitHub pull request dashboard in Rust, Nuxt 4, and SQLite. Separates "
-            "Maintainer and My PRs queues, draws stacked PR dependency graphs, tracks merge latency, "
-            "and reads PR Artifacts metadata without storing bodies."
+            "Self-hosted GitHub PR and issues dashboard in Rust, Nuxt 4, and SQLite. Combines PR "
+            "and issues in a unified Inbox with Maintainer, My PRs, and My Issues queues, read-only "
+            "GitHub Actions queue wait and step timings (runner names dropped), stacked PR "
+            "dependency graphs, merge latency analytics, metadata-only PR Artifacts, and Horizon "
+            "light and dark themes on Legato UI 1.7."
         ),
         "desc_ru": (
-            "Self-hosted дашборд pull request для GitHub на Rust, Nuxt 4 и SQLite. Разделяет очереди "
-            "Maintainer и My PRs, строит граф зависимостей стеков PR, считает время до мержа и читает "
-            "только метаданные PR Artifacts без тел."
+            "Self-hosted дашборд PR и issues для GitHub на Rust, Nuxt 4 и SQLite. Общий Inbox "
+            "объединяет очереди Maintainer, My PRs и My Issues, показывает время ожидания и шаги "
+            "Actions (без имен раннеров), строит граф зависимостей стеков PR, считает время до "
+            "мержа и читает метаданные PR Artifacts без тел. Включает светлую и темную темы "
+            "Horizon на Legato UI 1.7."
         ),
-        "llms_summary": "Self-hosted GitHub pull request dashboard in Rust, Nuxt 4, and SQLite with Maintainer and My PRs queues, stacked PR dependency graphs, merge latency stats, and metadata-only PR Artifacts",
+        "llms_summary": "Self-hosted GitHub PR and issues dashboard in Rust, Nuxt 4, and SQLite with unified Inbox, Maintainer, My PRs, and My Issues queues, read-only Actions queue wait and step timings, stacked PR dependency graphs, merge latency analytics, metadata-only PR Artifacts, and Horizon light and dark themes on Legato UI 1.7",
     },
     {
         "slug": "drawio-diagrams",
