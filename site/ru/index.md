@@ -93,7 +93,7 @@ CLI-утилита на Python 3.12+ без внешних зависимост�
 
 ### PR Horizon
 
-Self-hosted дашборд pull request для GitHub на Rust, Nuxt 4 и SQLite. Разделяет очереди Maintainer и My PRs, строит граф зависимостей стеков PR, считает время до мержа и читает только метаданные PR Artifacts без тел.
+Self-hosted дашборд PR и issues для GitHub на Rust, Nuxt 4 и SQLite. Общий Inbox объединяет очереди Maintainer, My PRs и My Issues, показывает время ожидания и шаги Actions (без имен раннеров), строит граф зависимостей стеков PR, считает время до мержа и читает метаданные PR Artifacts без тел. Включает светлую и темную темы Horizon на Legato UI 1.7.
 
 - [Репозиторий GitHub](https://github.com/websanya/pr-horizon)
 
