@@ -251,30 +251,50 @@ svg { display: block; flex: none; }
   .footer-slab p { text-align: left; }
 }
 @media (max-width: 640px) {
-  :root { --gutter: 16px; }
-  /* The hero chips and button right below carry the same links, so phones skip the nav
-     and keep the header to one row: wordmark left, compact switchers right. */
-  .site-header { padding-top: 14px; padding-bottom: 0; gap: 12px; }
+  :root { --gutter: clamp(16px, 10vw - 16px, 24px); } /* 16px at 320, so the section bar still fits */
+  html { scroll-padding-top: 76px; } /* clears the stuck section bar */
+  .site-header { padding-top: 12px; padding-bottom: 0; gap: 12px; }
   .brand { font-size: 30px; }
-  .site-header:has(.controls) .site-nav { display: none; }
+  .site-header .brand { padding: 7px 0; }
+  /* The header sticks with its first row (12px padding + 50px switchers) scrolled away, leaving the section bar. */
+  .site-header:has(.controls) { position: sticky; top: -62px; z-index: 5; row-gap: 8px; padding-bottom: 8px; background: var(--page); }
+  .site-header:has(.controls):has(.brand:focus-visible, .controls :focus-visible) { top: 0; } /* keyboard focus is never off screen */
+  .site-header:has(.controls) .site-nav { margin-left: 0; gap: 6px; }
+  .site-header:has(.controls) .site-nav a { flex: 1 0 auto; justify-content: center; height: 44px; padding: 0 min(10px, 2vw); background: var(--neutral); font-size: 16px; }
+  .site-header:has(.controls) .site-nav .icon,
+  .site-header:has(.controls) .site-nav a:not([href^="#"]) { display: none; } /* websanya.ru is the hero button */
   .controls { gap: 6px; }
   .segmented { padding: 3px; border-radius: 12px; }
-  .segmented a, .segmented button { min-width: 36px; height: 36px; padding: 0 8px; border-radius: 9px; font-size: 14px; }
-  .segmented .icon { width: 20px; height: 20px; }
-  .hero-name { margin-bottom: 14px; font-size: 22px; }
+  .segmented a, .segmented button { min-width: 44px; height: 44px; padding: 0 8px; border-radius: 9px; font-size: 15px; }
+  /* One theme button: the current mode shows, a tap moves to the next (see app.js). */
+  :root:not([data-theme-pref]) [data-theme-btn]:not([data-theme-btn="system"]),
+  [data-theme-pref="system"] [data-theme-btn]:not([data-theme-btn="system"]),
+  [data-theme-pref="light"] [data-theme-btn]:not([data-theme-btn="light"]),
+  [data-theme-pref="dark"] [data-theme-btn]:not([data-theme-btn="dark"]) { display: none; }
+  .hero { padding: 24px 0 48px; }
+  .hero-name { margin-bottom: 10px; font-size: 20px; }
+  .hero .hero-sentence { font-size: min(38px, 10.9vw); }
   .hero-lead { margin-top: 24px; font-size: 19px; }
-  .hero-actions { margin-top: 28px; }
-  .btn-big { height: 56px; }
-  .group + .group { margin-top: 72px; }
-  .group-head { gap: 12px; flex-wrap: wrap; }
-  .group-icon { width: 56px; height: 56px; }
-  .group-head h2 { font-size: 48px; }
-  .mosaic { gap: 12px; }
-  .slab { --pad: 22px; --shot-x: 0px; --bleed: 16cqi; border-radius: 24px; }
-  .slab-icon { width: 80px; height: 80px; }
-  .round { width: 52px; height: 52px; }
-  .slab h3, .slab-wide h3 { font-size: min(54px, 16cqi); }
-  .slab-shot { border-radius: 12px; }
+  .hero-actions { margin-top: 24px; gap: 8px; }
+  .hero-actions .btn { flex: 1 0 auto; justify-content: center; height: 52px; padding: 0 10px; font-size: 16px; }
+  .hero-actions .icon { display: none; }
+  .support-note { font-size: 16px; }
+  .group { scroll-margin-top: 0; }
+  .group + .group { margin-top: 80px; }
+  .group-head { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin-bottom: 24px; }
+  .group-icon { width: 40px; height: 40px; }
+  .group-head h2 { font-size: min(40px, 10.9vw); }
+  .group-count { grid-column: 2; margin-left: 0; padding-bottom: 0; font-size: 16px; }
+  .mosaic { gap: 24px; }
+  .slab { --pad: 20px; --shot-x: 0px; --bleed: 16cqi; border-radius: 24px; }
+  .slab-icon { width: 52px; height: 52px; margin: -3px 0 0 -3px; }
+  .round { width: 48px; height: 48px; }
+  .slab-text { margin-top: 12px; }
+  .slab h3, .slab-wide h3 { font-size: min(42px, 13.5cqi); }
+  .slab-tags { margin-top: 6px; }
+  .slab-desc { margin-top: 8px; }
+  .slab-stage { min-height: calc(var(--shot-h) * 0.5 + 20px); }
+  .slab-shot { top: 20px; height: calc(100% - 20px + var(--shot-h) * 0.5); border-radius: 12px; }
   .mini-grid { grid-template-columns: 1fr; gap: 12px; }
   .site-footer { margin-top: 88px; }
   .footer-slab { padding: 24px; border-radius: 24px; }
