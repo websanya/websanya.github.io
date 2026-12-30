@@ -85,24 +85,27 @@ PROJECTS = [
         "group": "muos",
         "name_en": "NeoRetro for muOS",
         "name_ru": "NeoRetro для muOS",
-        "tags": ["muOS Andromeda", "5 resolutions", "MIT / GPL-3.0"],
-        "tags_ru": ["muOS Andromeda", "5 разрешений", "MIT / GPL-3.0"],
+        "tags": ["muOS 2601–2612", "5 resolutions", "MIT / GPL-3.0"],
+        "tags_ru": ["muOS 2601–2612", "5 разрешений", "MIT / GPL-3.0"],
         "url_en": "https://websanya.github.io/muos-neoretro/",
         "url_ru": "https://websanya.github.io/muos-neoretro/ru/",
         "repo": "https://github.com/websanya/muos-neoretro",
         "llms_txt": "https://websanya.github.io/muos-neoretro/llms.txt",
         "sitemap": "https://websanya.github.io/muos-neoretro/sitemap.xml",
         "desc_en": (
-            "Dark and Light theme pair for muOS (MustardOS) 2606.0 Andromeda. Ships separate native "
-            "layouts for five handheld resolutions (640x480 to 1280x720), a horizontal Explore carousel, "
-            "opaque in-game HUD overlays, and an optional Companion pack installed without SSH."
+            "Dark and Light theme pair for muOS (MustardOS) 2601 Jacaranda, 2606 Andromeda, and 2612 "
+            "Supernova. Separate native layouts for five resolutions (640x480 to 1280x720), a horizontal "
+            "Explore carousel, Theme Lab splash palettes on 2612, and firmware-specific Companion archives that "
+            "install without SSH. Opaque in-game HUD overlays ship for 2601 and 2606 (2612 dropped them)."
         ),
         "desc_ru": (
-            "Пара темной и светлой тем для muOS (MustardOS) 2606.0 Andromeda. Отдельная нативная верстка "
-            "под пять разрешений экрана (от 640x480 до 1280x720), горизонтальная карусель Explore, "
-            "непрозрачные игровые HUD-оверлеи и пакет Companion, который ставится без SSH."
+            "Пара темной и светлой тем для muOS (MustardOS) 2601 Jacaranda, 2606 Andromeda и 2612 "
+            "Supernova. Отдельная нативная верстка под пять разрешений экрана (от 640x480 до 1280x720), "
+            "горизонтальная карусель Explore, палитры заставок Theme Lab на 2612 и архивы Companion под "
+            "конкретную прошивку, которые ставятся без SSH. Непрозрачные игровые HUD-оверлеи есть для "
+            "2601 и 2606 (на 2612 их убрали)."
         ),
-        "llms_summary": "Dark and Light themes for muOS 2606.0 Andromeda across 5 native resolutions plus optional Companion pack installed without SSH",
+        "llms_summary": "Dark and Light themes for muOS 2601 Jacaranda, 2606 Andromeda, and 2612 Supernova with 5 native resolutions, Explore carousel, Theme Lab splash palettes, and firmware-specific Companion archives installed without SSH",
     },
     {
         "slug": "muos-observer",
@@ -118,17 +121,19 @@ PROJECTS = [
         "llms_txt": "https://websanya.github.io/muos-observer/llms.txt",
         "sitemap": "https://websanya.github.io/muos-observer/sitemap.xml",
         "desc_en": (
-            "Self-hosted playtime and battery tracker for muOS Andromeda handhelds, written in Go with "
-            "SQLite. Adds Battery Lab sleep analysis, 1080x1350 summary cards, RetroAchievements sync, "
-            "Home Assistant MQTT auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports "
-            "without microSD writes."
+            "Self-hosted playtime and battery tracker for muOS 2606 Andromeda and 2612 Supernova "
+            "handhelds, written in Go with SQLite. Adds Battery Lab wake.trace kernel S3 sleep "
+            "analysis, 1080x1350 summary cards, RetroAchievements sync, Home Assistant MQTT "
+            "auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports with no telemetry writes "
+            "to microSD."
         ),
         "desc_ru": (
-            "Серверный трекер игрового времени и батареи для консолей на muOS Andromeda (Go и SQLite). "
-            "Добавляет анализ сна Battery Lab, карточки 1080x1350, RetroAchievements, автообнаружение "
-            "Home Assistant MQTT и метрики в Prometheus, Grafana, Zabbix и Loki без записи на microSD."
+            "Серверный трекер игрового времени и батареи для консолей на muOS 2606 Andromeda и 2612 "
+            "Supernova (Go и SQLite). Добавляет анализ сна Battery Lab по wake.trace (сон ядра S3), "
+            "карточки 1080x1350, RetroAchievements, автообнаружение Home Assistant MQTT и метрики в "
+            "Prometheus, Grafana, Zabbix и Loki без записи телеметрии на microSD."
         ),
-        "llms_summary": "Self-hosted Go playtime tracker for muOS Andromeda with Battery Lab sleep analysis, 1080x1350 summary cards, RetroAchievements sync, Home Assistant MQTT auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports",
+        "llms_summary": "Self-hosted Go playtime tracker for muOS 2606 Andromeda and 2612 Supernova with Battery Lab wake.trace kernel S3 sleep analysis, 1080x1350 summary cards, RetroAchievements sync, Home Assistant MQTT auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports with no telemetry writes to microSD",
     },
     {
         "slug": "muos-theme-lint",
@@ -144,14 +149,16 @@ PROJECTS = [
         "llms_txt": "",
         "sitemap": "",
         "desc_en": (
-            "Checks muOS theme configs and tests SVG icons for PlutoSVG glyph compatibility. Runs as a "
-            "Python CLI and a GitHub Action with zero runtime dependencies."
+            "Checks muOS 2606 and 2612 Supernova theme configs for INI/JSON scheme load order, Theme "
+            "Lab splash files, and PlutoSVG glyph compatibility. Runs as a zero-dependency Python CLI "
+            "and GitHub Action."
         ),
         "desc_ru": (
-            "Проверяет конфиги тем muOS и совместимость SVG-иконок с рендерером глифов PlutoSVG. Работает "
-            "как Python CLI и GitHub Action без зависимостей в рантайме."
+            "Проверяет конфиги тем muOS 2606 и 2612 Supernova на порядок загрузки INI/JSON-схем, файлы "
+            "заставок Theme Lab и совместимость глифов PlutoSVG. Работает как Python CLI и GitHub "
+            "Action без зависимостей."
         ),
-        "llms_summary": "Static muOS theme validator and PlutoSVG glyph compatibility linter as a Python CLI and GitHub Action, no runtime dependencies",
+        "llms_summary": "Static validator for muOS 2606 and 2612 Supernova theme configs checking INI/JSON scheme load order, Theme Lab splash files, and PlutoSVG glyph compatibility as a zero-dependency Python CLI and GitHub Action",
     },
     {
         "slug": "muos-device-lab",
@@ -169,14 +176,16 @@ PROJECTS = [
         "desc_en": (
             "Remote E2E QA harness for muOS handhelds over SSH on Python 3.12+ with no third-party "
             "packages. Injects input via evemu-event and grabs screenshots via screen.sh (verified on "
-            "Anbernic RG40XX H)."
+            "Anbernic RG40XX H across muOS 2606 and 2612; audiocodec volume and read-only USB controller "
+            "snapshots verified on 2612)."
         ),
         "desc_ru": (
             "Стенд на Python 3.12+ без сторонних пакетов для удаленных E2E-тестов консолей muOS по SSH. "
             "Отправляет нажатия через evemu-event и снимает экран через screen.sh (проверен на Anbernic "
-            "RG40XX H)."
+            "RG40XX H под muOS 2606 и 2612; громкость audiocodec и read-only снимки USB-контроллеров "
+            "проверены на 2612)."
         ),
-        "llms_summary": "Dependency-free Python 3.12+ remote E2E QA harness for muOS handhelds over SSH via evemu-event and screen.sh, verified on Anbernic RG40XX H",
+        "llms_summary": "Dependency-free Python 3.12+ remote E2E QA harness for muOS handhelds over SSH via evemu-event, screen.sh, audiocodec volume reads, and read-only USB controller snapshots, verified on Anbernic RG40XX H across muOS 2606 and 2612",
     },
     {
         "slug": "throne-sentinel",

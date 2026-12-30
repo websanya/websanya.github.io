@@ -119,7 +119,7 @@
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "NeoRetro для muOS",
-              "description": "Пара темной и светлой тем для muOS (MustardOS) 2606.0 Andromeda. Отдельная нативная верстка под пять разрешений экрана (от 640x480 до 1280x720), горизонтальная карусель Explore, непрозрачные игровые HUD-оверлеи и пакет Companion, который ставится без SSH.",
+              "description": "Пара темной и светлой тем для muOS (MustardOS) 2601 Jacaranda, 2606 Andromeda и 2612 Supernova. Отдельная нативная верстка под пять разрешений экрана (от 640x480 до 1280x720), горизонтальная карусель Explore, палитры заставок Theme Lab на 2612 и архивы Companion под конкретную прошивку, которые ставятся без SSH. Непрозрачные игровые HUD-оверлеи есть для 2601 и 2606 (на 2612 их убрали).",
               "url": "https://websanya.github.io/muos-neoretro/ru/",
               "codeRepository": "https://github.com/websanya/muos-neoretro",
               "author": {
@@ -133,7 +133,7 @@
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "muos-observer",
-              "description": "Серверный трекер игрового времени и батареи для консолей на muOS Andromeda (Go и SQLite). Добавляет анализ сна Battery Lab, карточки 1080x1350, RetroAchievements, автообнаружение Home Assistant MQTT и метрики в Prometheus, Grafana, Zabbix и Loki без записи на microSD.",
+              "description": "Серверный трекер игрового времени и батареи для консолей на muOS 2606 Andromeda и 2612 Supernova (Go и SQLite). Добавляет анализ сна Battery Lab по wake.trace (сон ядра S3), карточки 1080x1350, RetroAchievements, автообнаружение Home Assistant MQTT и метрики в Prometheus, Grafana, Zabbix и Loki без записи телеметрии на microSD.",
               "url": "https://websanya.github.io/muos-observer/ru/",
               "codeRepository": "https://github.com/websanya/muos-observer",
               "author": {
@@ -147,7 +147,7 @@
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "muos-theme-lint",
-              "description": "Проверяет конфиги тем muOS и совместимость SVG-иконок с рендерером глифов PlutoSVG. Работает как Python CLI и GitHub Action без зависимостей в рантайме.",
+              "description": "Проверяет конфиги тем muOS 2606 и 2612 Supernova на порядок загрузки INI/JSON-схем, файлы заставок Theme Lab и совместимость глифов PlutoSVG. Работает как Python CLI и GitHub Action без зависимостей.",
               "url": "https://github.com/websanya/muos-theme-lint",
               "codeRepository": "https://github.com/websanya/muos-theme-lint",
               "author": {
@@ -161,7 +161,7 @@
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "muos-device-lab",
-              "description": "Стенд на Python 3.12+ без сторонних пакетов для удаленных E2E-тестов консолей muOS по SSH. Отправляет нажатия через evemu-event и снимает экран через screen.sh (проверен на Anbernic RG40XX H).",
+              "description": "Стенд на Python 3.12+ без сторонних пакетов для удаленных E2E-тестов консолей muOS по SSH. Отправляет нажатия через evemu-event и снимает экран через screen.sh (проверен на Anbernic RG40XX H под muOS 2606 и 2612; громкость audiocodec и read-only снимки USB-контроллеров проверены на 2612).",
               "url": "https://github.com/websanya/muos-device-lab",
               "codeRepository": "https://github.com/websanya/muos-device-lab",
               "author": {
@@ -438,8 +438,8 @@
           <svg class="slab-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M203.57,51A107.9,107.9,0,0,0,20,128c0,44.72,27.6,82.25,72,97.94A36,36,0,0,0,140,192a12,12,0,0,1,12-12h46.21a35.79,35.79,0,0,0,35.1-28A108.6,108.6,0,0,0,236,127.09,107.23,107.23,0,0,0,203.57,51Zm6.34,95.67a11.91,11.91,0,0,1-11.7,9.3H152a36,36,0,0,0-36,36,12,12,0,0,1-16,11.3c-16.65-5.88-30.65-15.76-40.48-28.56A76,76,0,0,1,44,128a84,84,0,0,1,83.13-84H128a84.35,84.35,0,0,1,84,83.29A84.72,84.72,0,0,1,209.91,146.71ZM144,76a16,16,0,1,1-16-16A16,16,0,0,1,144,76Zm-44,24A16,16,0,1,1,84,84,16,16,0,0,1,100,100Zm0,56a16,16,0,1,1-16-16A16,16,0,0,1,100,156Zm88-56a16,16,0,1,1-16-16A16,16,0,0,1,188,100Z"/></svg>
           <div class="slab-text">
             <h3>NeoRetro для muOS</h3>
-            <p class="slab-tags"><span class="nowrap">muOS Andromeda</span> · <span class="nowrap">5 разрешений</span> · <span class="nowrap">MIT / GPL-3.0</span></p>
-            <p class="slab-desc">Пара темной и светлой тем для muOS (MustardOS) 2606.0 Andromeda. Отдельная нативная верстка под пять разрешений экрана (от 640x480 до 1280x720), горизонтальная карусель Explore, непрозрачные игровые HUD-оверлеи и пакет Companion, который ставится без SSH.</p>
+            <p class="slab-tags"><span class="nowrap">muOS 2601–2612</span> · <span class="nowrap">5 разрешений</span> · <span class="nowrap">MIT / GPL-3.0</span></p>
+            <p class="slab-desc">Пара темной и светлой тем для muOS (MustardOS) 2601 Jacaranda, 2606 Andromeda и 2612 Supernova. Отдельная нативная верстка под пять разрешений экрана (от 640x480 до 1280x720), горизонтальная карусель Explore, палитры заставок Theme Lab на 2612 и архивы Companion под конкретную прошивку, которые ставятся без SSH. Непрозрачные игровые HUD-оверлеи есть для 2601 и 2606 (на 2612 их убрали).</p>
           </div>
           <div class="slab-actions"><a class="round" href="https://github.com/websanya/muos-neoretro" aria-label="NeoRetro для muOS, Репозиторий GitHub" title="Репозиторий GitHub"><svg class="icon" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="round round-primary" href="https://websanya.github.io/muos-neoretro/ru/" aria-label="NeoRetro для muOS, Сайт и описание" title="Сайт и описание"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a></div>
           <div class="slab-stage"><img class="slab-shot" src="../assets/cards/muos-neoretro.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
@@ -449,7 +449,7 @@
           <div class="slab-text">
             <h3><span class="nowrap">muos-observer</span></h3>
             <p class="slab-tags"><span class="nowrap">Go</span> · <span class="nowrap">SQLite</span> · <span class="nowrap">MIT</span></p>
-            <p class="slab-desc">Серверный трекер игрового времени и батареи для консолей на muOS Andromeda (Go и SQLite). Добавляет анализ сна Battery Lab, карточки 1080x1350, RetroAchievements, автообнаружение Home Assistant MQTT и метрики в Prometheus, Grafana, Zabbix и Loki без записи на microSD.</p>
+            <p class="slab-desc">Серверный трекер игрового времени и батареи для консолей на muOS 2606 Andromeda и 2612 Supernova (Go и SQLite). Добавляет анализ сна Battery Lab по wake.trace (сон ядра S3), карточки 1080x1350, RetroAchievements, автообнаружение Home Assistant MQTT и метрики в Prometheus, Grafana, Zabbix и Loki без записи телеметрии на microSD.</p>
           </div>
           <div class="slab-actions"><a class="round" href="https://github.com/websanya/muos-observer" aria-label="muos-observer, Репозиторий GitHub" title="Репозиторий GitHub"><svg class="icon" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="round round-primary" href="https://websanya.github.io/muos-observer/ru/" aria-label="muos-observer, Сайт и описание" title="Сайт и описание"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a></div>
           <div class="slab-stage"><img class="slab-shot" data-card-theme="light" src="../assets/cards/muos-observer-light.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><img class="slab-shot" data-card-theme="dark" src="../assets/cards/muos-observer-dark.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
@@ -459,7 +459,7 @@
           <div class="slab-text">
             <h3><span class="nowrap">muos-theme-lint</span></h3>
             <p class="slab-tags"><span class="nowrap">Python CLI</span> · <span class="nowrap">GitHub Action</span> · <span class="nowrap">MIT</span></p>
-            <p class="slab-desc">Проверяет конфиги тем muOS и совместимость SVG-иконок с рендерером глифов PlutoSVG. Работает как Python CLI и GitHub Action без зависимостей в рантайме.</p>
+            <p class="slab-desc">Проверяет конфиги тем muOS 2606 и 2612 Supernova на порядок загрузки INI/JSON-схем, файлы заставок Theme Lab и совместимость глифов PlutoSVG. Работает как Python CLI и GitHub Action без зависимостей.</p>
           </div>
           <div class="slab-actions"><a class="round round-primary" href="https://github.com/websanya/muos-theme-lint" aria-label="muos-theme-lint, Репозиторий GitHub" title="Репозиторий GitHub"><svg class="icon" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>
           <div class="slab-stage"><img class="slab-shot" data-card-theme="light" src="../assets/cards/muos-theme-lint.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><img class="slab-shot" data-card-theme="dark" src="../assets/cards/muos-theme-lint-dark.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
@@ -469,7 +469,7 @@
           <div class="slab-text">
             <h3><span class="nowrap">muos-device-lab</span></h3>
             <p class="slab-tags"><span class="nowrap">Python 3.12+</span> · <span class="nowrap">E2E QA</span> · <span class="nowrap">MIT</span></p>
-            <p class="slab-desc">Стенд на Python 3.12+ без сторонних пакетов для удаленных E2E-тестов консолей muOS по SSH. Отправляет нажатия через evemu-event и снимает экран через screen.sh (проверен на Anbernic RG40XX H).</p>
+            <p class="slab-desc">Стенд на Python 3.12+ без сторонних пакетов для удаленных E2E-тестов консолей muOS по SSH. Отправляет нажатия через evemu-event и снимает экран через screen.sh (проверен на Anbernic RG40XX H под muOS 2606 и 2612; громкость audiocodec и read-only снимки USB-контроллеров проверены на 2612).</p>
           </div>
           <div class="slab-actions"><a class="round round-primary" href="https://github.com/websanya/muos-device-lab" aria-label="muos-device-lab, Репозиторий GitHub" title="Репозиторий GitHub"><svg class="icon" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>
           <div class="slab-stage"><img class="slab-shot" data-card-theme="light" src="../assets/cards/muos-device-lab-light.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><img class="slab-shot" data-card-theme="dark" src="../assets/cards/muos-device-lab.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>

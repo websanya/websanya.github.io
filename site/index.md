@@ -11,7 +11,7 @@
 
 ### NeoRetro for muOS
 
-Dark and Light theme pair for muOS (MustardOS) 2606.0 Andromeda. Ships separate native layouts for five handheld resolutions (640x480 to 1280x720), a horizontal Explore carousel, opaque in-game HUD overlays, and an optional Companion pack installed without SSH.
+Dark and Light theme pair for muOS (MustardOS) 2601 Jacaranda, 2606 Andromeda, and 2612 Supernova. Separate native layouts for five resolutions (640x480 to 1280x720), a horizontal Explore carousel, Theme Lab splash palettes on 2612, and firmware-specific Companion archives that install without SSH. Opaque in-game HUD overlays ship for 2601 and 2606 (2612 dropped them).
 
 - [Landing & docs](https://websanya.github.io/muos-neoretro/)
 - [GitHub repo](https://github.com/websanya/muos-neoretro)
@@ -19,7 +19,7 @@ Dark and Light theme pair for muOS (MustardOS) 2606.0 Andromeda. Ships separate 
 
 ### muos-observer
 
-Self-hosted playtime and battery tracker for muOS Andromeda handhelds, written in Go with SQLite. Adds Battery Lab sleep analysis, 1080x1350 summary cards, RetroAchievements sync, Home Assistant MQTT auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports without microSD writes.
+Self-hosted playtime and battery tracker for muOS 2606 Andromeda and 2612 Supernova handhelds, written in Go with SQLite. Adds Battery Lab wake.trace kernel S3 sleep analysis, 1080x1350 summary cards, RetroAchievements sync, Home Assistant MQTT auto-discovery, and Prometheus, Grafana, Zabbix, and Loki exports with no telemetry writes to microSD.
 
 - [Landing & docs](https://websanya.github.io/muos-observer/)
 - [GitHub repo](https://github.com/websanya/muos-observer)
@@ -27,13 +27,13 @@ Self-hosted playtime and battery tracker for muOS Andromeda handhelds, written i
 
 ### muos-theme-lint
 
-Checks muOS theme configs and tests SVG icons for PlutoSVG glyph compatibility. Runs as a Python CLI and a GitHub Action with zero runtime dependencies.
+Checks muOS 2606 and 2612 Supernova theme configs for INI/JSON scheme load order, Theme Lab splash files, and PlutoSVG glyph compatibility. Runs as a zero-dependency Python CLI and GitHub Action.
 
 - [GitHub repo](https://github.com/websanya/muos-theme-lint)
 
 ### muos-device-lab
 
-Remote E2E QA harness for muOS handhelds over SSH on Python 3.12+ with no third-party packages. Injects input via evemu-event and grabs screenshots via screen.sh (verified on Anbernic RG40XX H).
+Remote E2E QA harness for muOS handhelds over SSH on Python 3.12+ with no third-party packages. Injects input via evemu-event and grabs screenshots via screen.sh (verified on Anbernic RG40XX H across muOS 2606 and 2612; audiocodec volume and read-only USB controller snapshots verified on 2612).
 
 - [GitHub repo](https://github.com/websanya/muos-device-lab)
 
