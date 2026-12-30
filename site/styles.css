@@ -209,6 +209,10 @@ svg { display: block; flex: none; }
 .slab .round:focus-visible { outline-color: var(--ink); }
 .slab:has(.round-primary:focus-visible) { outline: 3px solid var(--text); outline-offset: 4px; }
 
+/* Snow (snow.js): flakes over the page (z-index 4), and a cap on each slab, clipped by its corners. */
+.snow { position: fixed; top: 0; left: 0; z-index: 4; width: 100%; height: 100vh; height: 100dvh; pointer-events: none; }
+.snow-cap { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
+
 /* 404: compact project links in the same colors */
 .mini-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .mini-grid li { display: flex; }
@@ -320,6 +324,7 @@ svg { display: block; flex: none; }
   *, *::before, *::after { transition: none !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   .hero > *, .group, .mini-grid, .chip { animation: none; }
+  .snow, .snow-cap { display: none; }
   .slab:hover .slab-shot,
   .slab:focus-within .slab-shot { transform: none; }
 }
