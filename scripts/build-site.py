@@ -48,10 +48,11 @@ CSP_POLICY = (
 )
 
 LLMS_QUOTE = (
-    "Catalog of 19 open-source projects by Alexander Goncharov (websanya) in Rust, Go, Python, and PHP. "
-    "Covers muOS handheld themes and QA tools, a cross-platform firewall guard, a self-hosted GitHub PR dashboard, "
-    "Restic, VPN, Grafana, and WordPress ops tools, a draw.io skill, Telegram bots, and MCP daemons. "
-    "Static Pages, zero tracking."
+    "Catalog of 20 open-source projects by Alexander Goncharov (websanya) in "
+    "Rust, Go, Python, and PHP. Covers muOS themes and QA tools, a "
+    "cross-platform firewall guard, a GitHub PR dashboard, a smart speaker "
+    "web panel, Restic, VPN, Grafana, WordPress ops tools, a draw.io skill, "
+    "Telegram bots, and MCP daemons. Static Pages, zero tracking."
 )
 
 GROUPS = [
@@ -467,7 +468,7 @@ PROJECTS = [
     {
         "slug": "station-suite",
         "icon": "speaker-hifi",
-        "span": 6,
+        "span": 4,
         "group": "ai-bots",
         "name_en": "station-suite",
         "name_ru": "station-suite",
@@ -480,20 +481,48 @@ PROJECTS = [
         "sitemap": "https://websanya.github.io/station-suite/sitemap.xml",
         "desc_en": (
             "Rust services for custom Yandex Station Midi and Lite 2 speakers. Pairs a hardware LED and "
-            "telemetry daemon (ambient weather and European AQI) with a 10-tool MCP server for RSS "
+            "telemetry daemon (ambient weather and European AQI) with a 12-tool MCP server for RSS "
             "digests, Open-Meteo forecasts, and an optional two-way Telegram pager."
         ),
         "desc_ru": (
             "Набор Rust-сервисов для кастомных Яндекс Станций Миди и Лайт 2. Включает демон LED-экрана "
-            "и телеметрии с циклом погоды и европейского индекса AQI, а также MCP-сервер на 10 "
+            "и телеметрии с циклом погоды и европейского индекса AQI, а также MCP-сервер на 12 "
             "инструментов для RSS-дайджестов, прогнозов Open-Meteo и двустороннего Telegram-пейджера."
         ),
-        "llms_summary": "Rust workspace for Yandex Station Midi and Lite 2 with LED ambient weather/AQI daemon and a 10-tool MCP companion server with RSS digests and optional two-way Telegram pager",
+        "llms_summary": "Rust workspace for Yandex Station Midi and Lite 2 with LED ambient weather/AQI daemon and a 12-tool MCP companion server with RSS digests and optional two-way Telegram pager",
+    },
+    {
+        "slug": "station-panel",
+        "icon": "monitor",
+        "span": 4,
+        "group": "ai-bots",
+        "name_en": "station-panel",
+        "name_ru": "station-panel",
+        "tags": ["Vue 3 / Legato UI", "Python 3.12+", "Smart speaker", "MIT"],
+        "tags_ru": ["Vue 3 / Legato UI", "Python 3.12+", "Умные колонки", "MIT"],
+        "url_en": "https://websanya.github.io/station-panel/",
+        "url_ru": "https://websanya.github.io/station-panel/ru/",
+        "repo": "https://github.com/websanya/station-panel",
+        "llms_txt": "https://websanya.github.io/station-panel/llms.txt",
+        "sitemap": "https://websanya.github.io/station-panel/sitemap.xml",
+        "desc_en": (
+            "Vue 3 and Legato UI web control panel for rooted Yandex Station speakers with Ceramic and "
+            "Dusk themes. Covers per-speaker message queues, voice routing, guarded RGB ring and clock "
+            "controls (verified on Midi and Lite 2), journals, music verification, a 15-model catalog, "
+            "and strict CSP."
+        ),
+        "desc_ru": (
+            "Веб-панель на Vue 3 и Legato UI для рутованных Яндекс Станций с темами Ceramic и Dusk. "
+            "Включает очередь сообщений для каждой колонки, маршрутизацию голоса, защищенное "
+            "RGB-кольцо и часы (проверены на Миди и Лайт 2), журналы, проверку музыки, каталог из "
+            "15 моделей и строгий CSP."
+        ),
+        "llms_summary": "Vue 3 and Legato UI web control panel for rooted Yandex Station speakers with Ceramic and Dusk themes, guarded RGB ring and clock (Midi, Lite 2), journals, music verification, 15-model catalog, and strict CSP",
     },
     {
         "slug": "tonearm",
         "icon": "vinyl-record",
-        "span": 6,
+        "span": 4,
         "group": "ai-bots",
         "name_en": "tonearm",
         "name_ru": "tonearm",
@@ -580,7 +609,7 @@ COPY = {
             "firewalls, VPN and Restic ops, Telegram bots, and MCP agents."
         ),
         "og_alt": (
-            "websanya Open Source hub with 19 projects across muOS handhelds, cross-platform Rust and "
+            "websanya Open Source hub with 20 projects across muOS handhelds, cross-platform Rust and "
             "Python system tools, Telegram bots, and MCP servers"
         ),
         "skip": "Skip to main content",
@@ -628,7 +657,7 @@ COPY = {
             "macOS/Windows/Linux, мониторинга VPN и Restic, ботов Telegram и MCP-агентов."
         ),
         "og_alt": (
-            "Каталог 19 открытых проектов websanya для консолей muOS, системных утилит "
+            "Каталог 20 открытых проектов websanya для консолей muOS, системных утилит "
             "macOS/Windows/Linux, ботов Telegram и MCP-агентов"
         ),
         "skip": "Перейти к основному содержимому",

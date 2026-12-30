@@ -125,11 +125,19 @@ A Telegram bot for asynchronous D&D 5e games. An AI Dungeon Master narrates scen
 
 ### station-suite
 
-Rust services for custom Yandex Station Midi and Lite 2 speakers. Pairs a hardware LED and telemetry daemon (ambient weather and European AQI) with a 10-tool MCP server for RSS digests, Open-Meteo forecasts, and an optional two-way Telegram pager.
+Rust services for custom Yandex Station Midi and Lite 2 speakers. Pairs a hardware LED and telemetry daemon (ambient weather and European AQI) with a 12-tool MCP server for RSS digests, Open-Meteo forecasts, and an optional two-way Telegram pager.
 
 - [Landing & docs](https://websanya.github.io/station-suite/)
 - [GitHub repo](https://github.com/websanya/station-suite)
 - [llms.txt](https://websanya.github.io/station-suite/llms.txt)
+
+### station-panel
+
+Vue 3 and Legato UI web control panel for rooted Yandex Station speakers with Ceramic and Dusk themes. Covers per-speaker message queues, voice routing, guarded RGB ring and clock controls (verified on Midi and Lite 2), journals, music verification, a 15-model catalog, and strict CSP.
+
+- [Landing & docs](https://websanya.github.io/station-panel/)
+- [GitHub repo](https://github.com/websanya/station-panel)
+- [llms.txt](https://websanya.github.io/station-panel/llms.txt)
 
 ### tonearm
 

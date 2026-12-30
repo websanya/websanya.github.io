@@ -146,6 +146,7 @@ svg { display: block; flex: none; }
 .slab-fleet-vpn-telemetry { --slab: #8ea1ff; }
 .slab-grafana-dashboard-linter { --slab: #ff8b4d; }
 .slab-station-suite { --slab: #c58cff; }
+.slab-station-panel { --slab: #f0a44b; }
 .slab-tg-mtproto-rss { --slab: #ffa53a; }
 .slab-tonearm { --slab: #fa586a; }
 .slab-tg-raw { --slab: #5ce1e6; }
