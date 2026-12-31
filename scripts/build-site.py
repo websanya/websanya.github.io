@@ -1023,6 +1023,7 @@ def build_html(lang: str) -> str:
   </footer>
 
   <script src="{prefix}app.js" defer></script>
+  <script src="{prefix}snow.js" defer></script>
 </body>
 </html>
 """
