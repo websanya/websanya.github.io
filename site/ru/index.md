@@ -160,3 +160,10 @@ Read-only мост из Telegram MTProto в RSS 2.0 на Rust и библиот�
 Rust-крейт без unsafe, который добавляет свежие методы Telegram Bot API 9.2-10.5 поверх teloxide 0.17 через общий клиент reqwest. Поддерживает цветные и неактивные кнопки, исчезающие сообщения, стриминг черновиков sendMessageDraft и теги участников чата.
 
 - [Репозиторий GitHub](https://github.com/websanya/tg-raw)
+
+## Участники
+
+Разработчики, чьи пулреквесты вошли в код этого каталога.
+
+- [Дмитрий Копенкин (@kopenkinda)](https://github.com/kopenkinda) ([#1](https://github.com/websanya/websanya.github.io/pull/1), [#2](https://github.com/websanya/websanya.github.io/pull/2), плиточная сетка каталога и карточки)
+- [Эдем Бейтуллаев (@EdemBey)](https://github.com/EdemBey) ([#9](https://github.com/websanya/websanya.github.io/pull/9), [#10](https://github.com/websanya/websanya.github.io/pull/10), компактная мобильная шапка и зимний снег на карточках)

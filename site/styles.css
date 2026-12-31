@@ -221,6 +221,16 @@ svg { display: block; flex: none; }
 .slab-mini span { font: 900 34px/0.95 var(--display); }
 .slab-mini .icon { width: 28px; height: 28px; margin-left: auto; }
 
+/* Contributors: a quiet neutral block. Not a .slab, so snow.js leaves it alone. */
+.contributors { margin-top: 112px; padding: 28px 32px; border-radius: 28px; background: var(--neutral); scroll-margin-top: 24px; }
+.contributors-head { display: flex; align-items: center; gap: 14px; }
+.contributors-icon { width: 32px; height: 32px; }
+.contributors h2 { margin: 0; font: 800 40px/1 var(--display); letter-spacing: -0.005em; }
+.contributors-note { margin: 12px 0 0; color: var(--muted); font-size: 17px; }
+.contributors-list { margin: 16px 0 0; padding-left: 22px; display: grid; gap: 8px; font-size: 17px; line-height: 1.5; }
+.contributors-list a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent); }
+.contributors-list a:hover { color: var(--text); text-decoration-color: currentColor; }
+
 /* Footer */
 .site-footer { max-width: var(--max); margin: 128px auto 0; padding: 0 var(--gutter) var(--gutter); }
 .footer-slab {
@@ -300,6 +310,8 @@ svg { display: block; flex: none; }
   .slab-stage { min-height: calc(var(--shot-h) * 0.5 + 20px); }
   .slab-shot { top: 20px; height: calc(100% - 20px + var(--shot-h) * 0.5); border-radius: 12px; }
   .mini-grid { grid-template-columns: 1fr; gap: 12px; }
+  .contributors { margin-top: 80px; padding: 24px; border-radius: 24px; scroll-margin-top: 0; }
+  .contributors h2 { font-size: clamp(26px, 8vw, 32px); }
   .site-footer { margin-top: 88px; }
   .footer-slab { padding: 24px; border-radius: 24px; }
   .footer-links { margin-left: -14px; }
@@ -307,7 +319,7 @@ svg { display: block; flex: none; }
 
 /* Motion: quick feedback on hover and press, never longer than 150ms, so the page reacts without
    feeling animated. Transforms only on things that do not hold the slab-wide link (see .round-primary). */
-.btn, .chip, .round, .site-nav a, .segmented a, .segmented button, .footer-links a, .machine-links a, .slab-mini, .slab {
+.btn, .chip, .round, .site-nav a, .segmented a, .segmented button, .footer-links a, .machine-links a, .contributors-list a, .slab-mini, .slab {
   transition: background-color 120ms var(--ease), color 120ms var(--ease), transform 120ms var(--ease);
 }
 .btn:active, .chip:active, .round:not(.round-primary):active, .site-nav a:active,

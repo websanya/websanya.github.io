@@ -7,8 +7,9 @@
 - The `muos-neoretro`, `muos-observer`, `muos-theme-lint`, and `muos-device-lab` projects target MustardOS (`muOS`) Linux retro gaming handhelds (such as Anbernic RG40XX H) and have no affiliation with U.S. Navy MUOS satellites.
 - `throne-sentinel` is an independent companion firewall guard for `throneproj/Throne` (macOS PF, Windows WFP, Linux nftables) and has no affiliation with Sentinel dVPN.
 - `tonearm` (formerly `amcast`) is a playback and MCP bridge over official Apple MusicKit JS v3 with the user's own subscription, not a track downloader or DRM circumvention tool.
+- Hub contributors on GitHub include Dmitrii Kopenkin (kopenkinda, PRs #1 and #2) and Edem Beytullaev (EdemBey, PRs #9 and #10).
 
-Last updated `2026-12-30`.
+Last updated `2026-12-31`.
 
 ## muOS handhelds
 - [NeoRetro for muOS](https://websanya.github.io/muos-neoretro/): Dark and Light themes for muOS 2601 Jacaranda, 2606 Andromeda, and 2612 Supernova with 5 native resolutions, Explore carousel, Theme Lab splash palettes, and firmware-specific Companion archives installed without SSH
