@@ -472,24 +472,28 @@ PROJECTS = [
         "group": "ai-bots",
         "name_en": "station-suite",
         "name_ru": "station-suite",
-        "tags": ["Rust", "MCP", "Smart speaker", "MIT"],
-        "tags_ru": ["Rust", "MCP", "Умные колонки", "MIT"],
+        "tags": ["Rust", "MCP", "Smart speaker", "MIT / Apache-2.0"],
+        "tags_ru": ["Rust", "MCP", "Умные колонки", "MIT / Apache-2.0"],
         "url_en": "https://websanya.github.io/station-suite/",
         "url_ru": "https://websanya.github.io/station-suite/ru/",
         "repo": "https://github.com/websanya/station-suite",
         "llms_txt": "https://websanya.github.io/station-suite/llms.txt",
         "sitemap": "https://websanya.github.io/station-suite/sitemap.xml",
         "desc_en": (
-            "Rust services for custom Yandex Station Midi and Lite 2 speakers. Pairs a hardware LED and "
-            "telemetry daemon (ambient weather and European AQI) with a 12-tool MCP server for RSS "
-            "digests, Open-Meteo forecasts, and an optional two-way Telegram pager."
+            "Rust services for custom Yandex Station Midi and Lite 2 speakers. Pairs a hardware daemon "
+            "driving a guarded RGB ring with sunrise (panel_ring=guarded-v1) and a 7-segment clock for "
+            "weather and European AQI with a 12-tool MCP server (10 in Child profile) offering an M3U8 "
+            "radio relay, RSS digests, Open-Meteo forecasts, and an optional two-way Telegram pager. "
+            "Works with station-panel for web control."
         ),
         "desc_ru": (
-            "Набор Rust-сервисов для кастомных Яндекс Станций Миди и Лайт 2. Включает демон LED-экрана "
-            "и телеметрии с циклом погоды и европейского индекса AQI, а также MCP-сервер на 12 "
-            "инструментов для RSS-дайджестов, прогнозов Open-Meteo и двустороннего Telegram-пейджера."
+            "Набор Rust-сервисов для кастомных Яндекс Станций Миди и Лайт 2. Включает демон железа "
+            "с защищенным RGB-кольцом и рассветом (panel_ring=guarded-v1) и 7-сегментными часами "
+            "погоды и европейского AQI, а также MCP-сервер на 12 инструментов (10 в профиле Child) "
+            "с M3U8-релеем радио, RSS-дайджестами, прогнозами Open-Meteo и опциональным двусторонним "
+            "Telegram-пейджером. Работает в паре с веб-панелью station-panel."
         ),
-        "llms_summary": "Rust workspace for Yandex Station Midi and Lite 2 with LED ambient weather/AQI daemon and a 12-tool MCP companion server with RSS digests and optional two-way Telegram pager",
+        "llms_summary": "Rust workspace for Yandex Station Midi and Lite 2 with a hardware daemon (guarded RGB ring with sunrise, 7-segment weather and AQI clock), a 12-tool MCP server (10 in Child profile) with M3U8 radio relay, RSS digests, and optional two-way Telegram pager, paired with station-panel",
     },
     {
         "slug": "station-panel",
@@ -552,8 +556,8 @@ PROJECTS = [
         "group": "ai-bots",
         "name_en": "tg-mtproto-rss",
         "name_ru": "tg-mtproto-rss",
-        "tags": ["Rust", "MTProto", "RSS", "MIT"],
-        "tags_ru": ["Rust", "MTProto", "RSS", "MIT"],
+        "tags": ["Rust", "MTProto", "RSS", "MIT / Apache-2.0"],
+        "tags_ru": ["Rust", "MTProto", "RSS", "MIT / Apache-2.0"],
         "url_en": "https://websanya.github.io/tg-mtproto-rss/",
         "url_ru": "https://websanya.github.io/tg-mtproto-rss/ru/",
         "repo": "https://github.com/websanya/tg-mtproto-rss",
