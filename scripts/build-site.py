@@ -25,7 +25,7 @@ SITE_DIR = REPO_ROOT / "site"
 ORIGIN = "https://websanya.github.io/"
 SUPPORT_URL = "https://boosty.to/websanya"
 RU_URL = "https://websanya.github.io/ru/"
-LASTMOD = "2026-12-30"
+LASTMOD = "2026-12-31"
 
 PERSON_ID = "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
 EXTERNAL_PROFILES = [
@@ -605,6 +605,54 @@ PROJECTS = [
 
 PAGES_COUNT = sum(1 for p in PROJECTS if p["url_en"] != p["repo"])
 
+# Human contributors only. The owner and bots are not listed.
+CONTRIBUTORS = {
+    "en": [
+        {
+            "name": "Dmitrii Kopenkin",
+            "url": "https://github.com/kopenkinda",
+            "handle": "@kopenkinda",
+            "prs": [
+                (1, "https://github.com/websanya/websanya.github.io/pull/1"),
+                (2, "https://github.com/websanya/websanya.github.io/pull/2"),
+            ],
+            "note": "color-slab layout and card assets",
+        },
+        {
+            "name": "Edem Beytullaev",
+            "url": "https://github.com/EdemBey",
+            "handle": "@EdemBey",
+            "prs": [
+                (9, "https://github.com/websanya/websanya.github.io/pull/9"),
+                (10, "https://github.com/websanya/websanya.github.io/pull/10"),
+            ],
+            "note": "compact mobile header and winter snow on slabs",
+        },
+    ],
+    "ru": [
+        {
+            "name": "Дмитрий Копенкин",
+            "url": "https://github.com/kopenkinda",
+            "handle": "@kopenkinda",
+            "prs": [
+                (1, "https://github.com/websanya/websanya.github.io/pull/1"),
+                (2, "https://github.com/websanya/websanya.github.io/pull/2"),
+            ],
+            "note": "плиточная сетка каталога и карточки",
+        },
+        {
+            "name": "Эдем Бейтуллаев",
+            "url": "https://github.com/EdemBey",
+            "handle": "@EdemBey",
+            "prs": [
+                (9, "https://github.com/websanya/websanya.github.io/pull/9"),
+                (10, "https://github.com/websanya/websanya.github.io/pull/10"),
+            ],
+            "note": "компактная мобильная шапка и зимний снег на карточках",
+        },
+    ],
+}
+
 COPY = {
     "en": {
         "title": "websanya Open Source | muOS, Rust, Go & Python Projects",
@@ -650,6 +698,8 @@ COPY = {
         "theme_system": "Auto",
         "theme_light": "Light",
         "theme_dark": "Dark",
+        "section_contributors": "Contributors",
+        "contributors_note": "People whose pull requests were merged into this catalog.",
         "footer_copy": "Alexander Goncharov (websanya).",
         "footer_design_prefix": "Design by ",
         "footer_design_name": "Dmitrii Kopenkin",
@@ -697,6 +747,8 @@ COPY = {
         "theme_system": "Авто",
         "theme_light": "Светлая",
         "theme_dark": "Темная",
+        "section_contributors": "Участники",
+        "contributors_note": "Разработчики, чьи пулреквесты вошли в код этого каталога.",
         "footer_copy": "Александр Гончаров (websanya).",
         "footer_design_prefix": "Дизайн ",
         "footer_design_name": "Дмитрия Копенкина",
@@ -792,6 +844,16 @@ def build_json_ld(lang: str) -> str:
                 "dateModified": LASTMOD,
                 "isPartOf": {"@id": f"{ORIGIN}#website"},
                 "author": {"@id": PERSON_ID},
+                "contributor": [
+                    {
+                        "@type": "Person",
+                        "@id": f"{item['url']}#person",
+                        "name": plain_ascii_spaces(item["name"]),
+                        "url": item["url"],
+                        "sameAs": [item["url"]],
+                    }
+                    for item in CONTRIBUTORS[lang]
+                ],
                 "relatedLink": [ORIGIN if is_ru else RU_URL, "https://websanya.ru/", "https://github.com/websanya"],
                 "primaryImageOfPage": {
                     "@type": "ImageObject",
@@ -917,6 +979,17 @@ def build_html(lang: str) -> str:
         f'<a href="{e(href)}" title="{e(note)}">{e(nbsp_ru(label) if is_ru else label)}</a>'
         for label, href, note in c["index_items"]
     )
+    contributor_items = []
+    pr_label = "Пулреквест" if is_ru else "Pull request"
+    for item in CONTRIBUTORS[lang]:
+        pr_links = ", ".join(
+            f'<a href="{e(url)}" aria-label="{pr_label} #{num}">#{num}</a>' for num, url in item["prs"]
+        )
+        note = nbsp_ru(item["note"]) if is_ru else item["note"]
+        contributor_items.append(
+            f'        <li><a href="{e(item["url"])}">{e(item["name"])} ({e(item["handle"])})</a> ({pr_links}, {e(note)})</li>'
+        )
+    contributors_list = "\n".join(contributor_items)
     json_ld = build_json_ld(lang)
     html_tag = '<html lang="ru" data-asset-base="../">' if is_ru else '<html lang="en">'
 
@@ -1007,6 +1080,17 @@ def build_html(lang: str) -> str:
     </section>
 
 {groups_html}
+
+    <section class="contributors" id="contributors" aria-labelledby="contributors-title">
+      <div class="contributors-head">
+        {icon("git-pull-request", "contributors-icon")}
+        <h2 id="contributors-title">{e(c["section_contributors"])}</h2>
+      </div>
+      <p class="contributors-note">{e(nbsp_ru(c["contributors_note"]) if is_ru else c["contributors_note"])}</p>
+      <ul class="contributors-list">
+{contributors_list}
+      </ul>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -1201,6 +1285,18 @@ def build_llms_txt() -> str:
 
     body = "\n\n".join(sections)
 
+    def join_and(items: list[str]) -> str:
+        if len(items) < 3:
+            return " and ".join(items)
+        return ", ".join(items[:-1]) + ", and " + items[-1]
+
+    def credit(item: dict) -> str:
+        nums = [f"#{num}" for num, _ in item["prs"]]
+        label = "PR" if len(nums) == 1 else "PRs"
+        return f"{item['name']} ({item['handle'].removeprefix('@')}, {label} {join_and(nums)})"
+
+    contributors = join_and([credit(item) for item in CONTRIBUTORS["en"]])
+
     return f"""# websanya Open Source
 
 > {LLMS_QUOTE}
@@ -1210,6 +1306,7 @@ def build_llms_txt() -> str:
 - The `muos-neoretro`, `muos-observer`, `muos-theme-lint`, and `muos-device-lab` projects target MustardOS (`muOS`) Linux retro gaming handhelds (such as Anbernic RG40XX H) and have no affiliation with U.S. Navy MUOS satellites.
 - `throne-sentinel` is an independent companion firewall guard for `throneproj/Throne` (macOS PF, Windows WFP, Linux nftables) and has no affiliation with Sentinel dVPN.
 - `tonearm` (formerly `amcast`) is a playback and MCP bridge over official Apple MusicKit JS v3 with the user's own subscription, not a track downloader or DRM circumvention tool.
+- Hub contributors on GitHub include {contributors}.
 
 Last updated `{LASTMOD}`.
 
@@ -1260,6 +1357,17 @@ def build_markdown_mirror(lang: str) -> str:
             if proj["llms_txt"]:
                 lines.append(f"- [{c['link_llms']}]({proj['llms_txt']})")
             lines.append("")
+
+    lines.append(f"## {c['section_contributors']}")
+    lines.append("")
+    lines.append(plain_ascii_spaces(c["contributors_note"]))
+    lines.append("")
+    for item in CONTRIBUTORS[lang]:
+        pr_links = ", ".join(f"[#{num}]({url})" for num, url in item["prs"])
+        lines.append(
+            f"- [{item['name']} ({item['handle']})]({item['url']}) ({pr_links}, {plain_ascii_spaces(item['note'])})"
+        )
+    lines.append("")
 
     return "\n".join(lines)
 

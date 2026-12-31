@@ -160,3 +160,10 @@ Read-only Telegram MTProto-to-RSS 2.0 bridge in Rust built on grammers. Exposes 
 Zero-unsafe Rust crate that adds Telegram Bot API 9.2 to 10.5 methods on top of teloxide 0.17 over a shared reqwest client. Covers colored and disabled buttons, ephemeral messages, sendMessageDraft streaming, and chat member tags.
 
 - [GitHub repo](https://github.com/websanya/tg-raw)
+
+## Contributors
+
+People whose pull requests were merged into this catalog.
+
+- [Dmitrii Kopenkin (@kopenkinda)](https://github.com/kopenkinda) ([#1](https://github.com/websanya/websanya.github.io/pull/1), [#2](https://github.com/websanya/websanya.github.io/pull/2), color-slab layout and card assets)
+- [Edem Beytullaev (@EdemBey)](https://github.com/EdemBey) ([#9](https://github.com/websanya/websanya.github.io/pull/9), [#10](https://github.com/websanya/websanya.github.io/pull/10), compact mobile header and winter snow on slabs)
