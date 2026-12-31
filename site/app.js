@@ -51,9 +51,18 @@
     document.querySelectorAll("[data-theme-btn]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var pref = btn.getAttribute("data-theme-btn");
+        // Phones show only the current mode (styles.css), so a tap moves to the next one.
+        var next = btn.nextElementSibling || btn.parentElement.firstElementChild;
+        var cycles = getComputedStyle(next).display === "none";
+        var focused = document.activeElement === btn;
+        if (cycles) pref = next.getAttribute("data-theme-btn");
+        function change() {
+          applyTheme(pref, true);
+          if (cycles && focused) next.focus({ preventScroll: true });
+        }
         // Cross-fade the theme change where supported (duration lives in styles.css).
-        if (document.startViewTransition) document.startViewTransition(function () { applyTheme(pref, true); });
-        else applyTheme(pref, true);
+        if (document.startViewTransition) document.startViewTransition(change);
+        else change();
       });
     });
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
